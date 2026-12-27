@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <title>Adivina la canción</title>
-<meta name="claude:search" content="Juego de fiesta por equipos con rondas musicales: quién canta, de qué año es, seguir la letra con karaoke, versiones, cinco segundos, mímica, títulos traducidos, bandas sonoras, qué va antes y relámpago. Una persona hace de DJ, pone cada canción, ya elegida, en YouTube, y el juego lleva la cuenta atrás, el marcador y el total de varios días. Aspecto de fiesta en la piscina con un vinilo flotador. También: quiz musical, trivial de música, tipo Hitster.">
+<meta name="claude:search" content="Juego de fiesta por equipos con rondas musicales: quién canta, de qué año es, seguir la letra con karaoke, versiones, cinco segundos, mímica, títulos traducidos, bandas sonoras, qué va antes, relámpago y karaoke con cascos. Una persona hace de DJ, pone cada canción, ya elegida, en YouTube, y el juego lleva la cuenta atrás, el marcador y el total de varios días. Aspecto de fiesta en la piscina con un vinilo flotador. También: quiz musical, trivial de música, tipo Hitster.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titan+One&family=Nunito:wght@600;800&display=swap">
 <style>
@@ -37,6 +37,7 @@ summary{font:400 21px "Titan One",sans-serif;cursor:pointer;min-height:44px;disp
 .rd{display:block;width:100%;text-align:left;margin-bottom:8px;padding:12px 16px}.rd b{display:block;font-size:18px}.rd span{font-weight:600;font-size:15px}
 .play+p a{color:var(--hondo)}iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:14px;margin-top:8px}
 .top{flex-wrap:wrap}.top span{flex:1 1 100%}.top button{flex:1}.how{text-align:left;border-top:2px solid #cfe9ed;padding-top:14px}h3{font:800 18px Nunito,sans-serif;margin:0 0 2px}.how ul{margin:0;padding-left:20px}
+.modo{font:400 22px "Titan One",sans-serif;border-radius:14px;padding:12px;margin:12px 0}.no{background:var(--coral);color:#fff}.si{background:var(--sol)}
 .alt{background:#fff}.err:empty{display:none}.sc small{flex:none}
 .err{color:#b3142d;font-weight:800}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -334,6 +335,31 @@ Me colé en una fiesta|Mecano|1982|p4gAiilP1H4
 Sin documentos|Los Rodríguez|1993|GlwHowdGlxA
 Zapatillas|El Canto del Loco|2005|0xXBwwaTzqc
 Princesas|Pereza|2005|rYEAMDo1qvQ`,'k');
+// Karaokes en inglés, para la ronda de los cascos
+const KARI=mk(`Sweet Caroline|Neil Diamond|1969|2nW-V7uXTY0
+Bohemian Rhapsody|Queen|1975|goK6Nx5A9CE
+Hotel California|Eagles|1976|k7aQR_2UHL0
+Highway to Hell|AC/DC|1979|cnDxLTmaomc
+Billie Jean|Michael Jackson|1983|si1wKvKd5LQ
+Every Breath You Take|The Police|1983|5clOtV_LRgs
+Girls Just Want to Have Fun|Cyndi Lauper|1983|Wg5CgpX8mMk
+I Want to Break Free|Queen|1984|JUUvJK-9zfA
+Livin' on a Prayer|Bon Jovi|1986|O9aiHaKRVFQ
+I Wanna Dance with Somebody|Whitney Houston|1987|A89cFkb47_M
+Sweet Child o' Mine|Guns N' Roses|1987|GDrjxMvwwos
+Black or White|Michael Jackson|1991|8aWu3kxjUvI
+Wonderwall|Oasis|1995|XMbAf44L1hM
+My Heart Will Go On|Céline Dion|1997|AxQrJvLZ6hA
+...Baby One More Time|Britney Spears|1998|6Wx4vwIB6Hs
+I Want It That Way|Backstreet Boys|1999|-hXfOOx-SiE
+Yellow|Coldplay|2000|4hzi7X5cNo4
+She Will Be Loved|Maroon 5|2004|FVhM2P-rDLU
+Umbrella|Rihanna y Jay-Z|2007|kI7ylxKPbpk
+Viva la Vida|Coldplay|2008|UwJuiANBHBA
+Rolling in the Deep|Adele|2010|B3O1OlTWXSA
+Uptown Funk|Mark Ronson y Bruno Mars|2014|F3R6eJKAz4M
+Shape of You|Ed Sheeran|2017|rI5HNCgpWNo
+Dance Monkey|Tones and I|2019|NY40rZmPt2Q`,'k').map(s=>({...s,en:1}));
 // Bandas sonoras: canción | cantante o compositor | año de la película | código | película
 const CINE=`My Heart Will Go On|Céline Dion|1997|9bFHsd3o1w0|Titanic
 Ghostbusters|Ray Parker Jr.|1984|Fe93CLbHjxQ|Los cazafantasmas
@@ -431,10 +457,12 @@ mimica:{n:'Mímica',d:'Una persona representa el título sin hablar ni cantar y 
 traduce:{n:'Título traducido',d:'El DJ lee el título traducido al español. Hay que decir la canción de verdad.',dj:'Lee en voz alta solo la traducción.',g:[C,K],quiet:1},
 cine:{n:'Bandas sonoras',d:'Suena una canción de película. Hay que decir la película, quién la canta y de qué año es.',dj:'Pon la canción. Al volver aquí, la cuenta atrás empieza sola.',g:[['m','Película +1'],['a','Cantante o compositor +1'],['y1','Año más cercano +1'],['y2','Año exacto +2']],list:CINE},
 antes:{n:'¿Qué va antes?',d:'Salen dos canciones y hay que decir cuál es más antigua. Sin música.',dj:'Lee las dos canciones en voz alta o enseña la pantalla: aquí no sale la respuesta.',g:[['c','Acierto +1']],quiet:1,u:'parejas'},
-rayo:{n:'Ronda relámpago',d:'Un equipo tiene 60 segundos. El DJ lee títulos y ellos dicen quién la canta. Sin música.',dj:'',g:[['r','Cada acierto +1']],quiet:1,turn:1}};
+rayo:{n:'Ronda relámpago',d:'Un equipo tiene 60 segundos. El DJ lee títulos y ellos dicen quién la canta. Sin música.',dj:'',g:[['r','Cada acierto +1']],quiet:1,turn:1},
+cascos:{n:'Karaoke con cascos',d:'Alguien canta con cascos y el resto solo oye su voz. En español solo puede tararear; en inglés puede cantar.',dj:'Ponte los cascos antes de darle al play. Sigue hasta acabar el primer estribillo.',g:[C,K],turn:1}};
 // Fuera de Claude (en una web propia) la música puede sonar dentro de la página
 const INSIDE=/^https?:$/.test(location.protocol)&&!window.claude&&!/claude/.test(location.hostname);
 const HOW={
+cascos:['Una persona se pone los cascos y canta. Los demás solo oís su voz, sin música. Si la canción es en español, solo puede tararear. Si es en inglés, puede cantar la letra. Adivina su equipo y, si falla, hay rebote para los demás.','Conecta los cascos y pasa el móvil a quien canta. La pantalla le dice si puede cantar o solo tararear. Cuando acabe, enseña la respuesta.'],
 antes:['Salen dos canciones. Decidid cuál es más antigua y contestad todos a la vez: levantad una mano para la primera y dos para la segunda.','Lee las dos en voz alta o enseña la pantalla. La respuesta no sale hasta que pulses, así que tú también puedes jugar. Al resolver, suena la más antigua.'],
 rayo:['Cada equipo tiene 60 segundos. El DJ dice un título y vosotros quién la canta. Si no lo sabéis, decid «paso».','Lee el título en alto y toca «Acierto» o «Paso». Sale otra al momento. La respuesta está debajo del título.'],
 cine:['Escuchad la canción y decid de qué película es, quién la canta y de qué año es la película. Si no tiene letra, vale el compositor.','Pon la canción y vuelve aquí. Pide las tres respuestas a cada equipo.'],
@@ -446,7 +474,7 @@ intro:['Solo suena el principio. Decid qué canción es y quién la canta.','Pon
 mimica:['Una persona del equipo representa el título con gestos: sin hablar, sin cantar y sin señalar letras. Solo adivina su equipo.','Pasa el móvil a quien hace la mímica. Cuando haya visto la canción, empieza la cuenta atrás.'],
 traduce:['Escuchad el título traducido al español y decid cuál es la canción de verdad y quién la canta.','Lee en voz alta solo la traducción, que sale en grande.']};
 const KEY='adivina-cancion-1',app=document.getElementById('app'),hot=window.claude?.hot;
-const DEF={v:6,log:[],done:0,view:'home',teams:[{n:'Flotadores',p:0},{n:'Manguitos',p:0}],rounds:['cantante','anio','letra','version','cine','antes','rayo'],per:3,ri:0,si:0,on:0,tie:0,decs:['80','90','00','10'],lang:'t',secs:30,own:'',only:0,used:[],party:{},rot:0,peek:0,wait:0,sure:0,cur:null,aw:{},end:0,msg:''};
+const DEF={v:7,log:[],done:0,view:'home',teams:[{n:'Flotadores',p:0},{n:'Manguitos',p:0}],rounds:['cantante','anio','letra','version','cine','antes','rayo','cascos'],per:3,ri:0,si:0,on:0,tie:0,decs:['80','90','00','10'],lang:'t',secs:30,own:'',only:0,used:[],party:{},rot:0,peek:0,wait:0,sure:0,cur:null,aw:{},end:0,msg:''};
 let S,ac,beeped=true;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
@@ -460,6 +488,7 @@ const size=k=>S.tie?1:k==='rayo'?S.teams.length:R[k].turn?Math.ceil(S.per/S.team
 const turn=()=>S.teams[S.si%S.teams.length].n;
 function fit(){
   const k=key(),r=R[k];if(r.list)return r.list;
+  if(k==='cascos')return Math.floor(S.si/S.teams.length)%2?KARI:KAR;
   let a=pool();
   if(k==='anio')a=a.filter(s=>s.y);
   if(k==='rayo')return(a.length?a:LIST).map(s=>({...s,k:'r'}));
@@ -506,26 +535,26 @@ ${S.teams.length<8&&!S.on?'<button data-a="add">Añadir equipo</button>':''}</se
 <div class="row">${b('lang','t','Todo',S.lang==='t')}${b('lang','e','En español',S.lang==='e')}${b('lang','i','Internacional',S.lang==='i')}</div></details></section>
 <section><details id="mine"><summary>Añadir vuestras canciones</summary><p>Una por línea, así: Título - Cantante - Año. Si pegas al final el enlace de YouTube, se abrirá ese vídeo.</p><textarea id="own" aria-label="Vuestras canciones" placeholder="Título - Cantante - 1998">${esc(S.own)}</textarea><p><small id="ownn"></small></p><div class="row">${b('only','','Jugar solo con las nuestras',S.only)}</div><small>Se guardan solo en este móvil. Guarda una copia en tus notas.</small></details></section>`,
 round:()=>`<div class="top"><span>Ronda ${S.ri+1} de ${seq().length}</span>${pass()}<button data-a="end">Terminar</button></div>${disc(S.ri+1)}<section class="c"><div class="big">${R[key()].n}</div><p style="margin-top:8px"><b>${key()==='rayo'?'60 segundos por equipo':size(key())+' '+(R[key()].u||'canciones')}. ${R[key()].turn?'Por turnos.':'Juegan todos los equipos.'}</b></p><div class="how"><h3>Equipos</h3><p>${HOW[key()][0]}</p><h3>DJ</h3><p>${HOW[key()][1]}</p><h3>Puntos</h3><ul>${R[key()].g.map(g=>`<li>${g[1].replace(/ \+(\d)$/,(_,n)=>': '+n+(n==='1'?' punto':' puntos'))}</li>`).join('')}</ul></div><button class="main" data-a="go">Empezar la ronda</button></section>${S.ri?score():''}`,
-dj:()=>{const m=key()==='mimica';return`${top()}${disc('?')}<section class="c"><div class="big">${m?'Pasa el móvil a quien hace la mímica':'Pasa el móvil al DJ'}</div>${R[key()].turn?`<p style="margin-top:12px"><b>Turno de ${esc(turn())}</b></p>`:''}<p style="margin-top:12px">${m?'Tiene que ser alguien de ese equipo.':'El DJ ve la respuesta, así que en esta canción no adivina.'} Que nadie más mire la pantalla.</p><button class="main" data-a="see">Ver la canción</button></section>${score()}`},
+dj:()=>{const h=key()==='cascos',m=h||key()==='mimica';return`${top()}${disc('?')}<section class="c"><div class="big">${h?'Pasa el móvil y los cascos a quien canta':m?'Pasa el móvil a quien hace la mímica':'Pasa el móvil al DJ'}</div>${R[key()].turn?`<p style="margin-top:12px"><b>Turno de ${esc(turn())}</b></p>`:''}<p style="margin-top:12px">${m?'Tiene que ser alguien de ese equipo.':'El DJ ve la respuesta, así que en esta canción no adivina.'} Que nadie más mire la pantalla.</p><button class="main" data-a="see">Ver la canción</button></section>${score()}`},
 ray:()=>{const s=S.cur,ok=S.log.filter(x=>x.ok).length,w=esc(turn());return S.done?`${top()}${disc(ok)}<section class="c"><div class="big">${w}</div><p style="margin:8px 0 0">${ok} ${ok===1?'acierto':'aciertos'} en 60 segundos</p></section>${S.log.length?`<section><h2>Repaso</h2><p>Si te has equivocado, toca la canción para cambiarla.</p>${S.log.map((x,i)=>`<button class="rd" data-a="fix" data-v="${i}" aria-pressed="${x.ok}"><b>${esc(x.t)}</b><span>${esc(x.a)}: ${x.ok?'acierto':'no'}</span></button>`).join('')}</section>`:''}<button class="main" data-a="next">${!last()?'Siguiente equipo':S.ri+1>=seq().length?'Ver quién gana':'Siguiente ronda'}</button>`
 :S.end?`${top()}${disc('')}<section class="c"><small>¿Quién la canta?</small><div class="big">${esc(s.t)}</div><p style="margin-top:6px">${esc(s.a)}</p><button class="main" data-a="hit" data-v="1">Acierto</button><button class="main alt" data-a="hit" data-v="0">Paso</button><p style="margin:14px 0 0"><b>Aciertos: ${ok}</b></p></section>`
 :`${top()}${disc(60)}<section class="c"><small>Turno de</small><div class="big">${w}</div><p style="margin-top:12px">¿Preparados? El tiempo empieza al pulsar.</p><button class="main" data-a="ray">Empezar</button></section>${score()}`},
 play:()=>{const s=S.cur,k=key(),r=R[k],u=s.v?'https://www.youtube.com/watch?v='+s.v:'https://www.youtube.com/results?search_query='+encodeURIComponent(s.t+' '+s.a);
-return`${top()}${disc(S.secs)}<section class="c"><small>${k==='mimica'?'Solo para quien hace la mímica':k==='antes'?'¿Cuál es más antigua?':'Solo para el DJ'}</small>${k==='antes'?`<div class="big">1. ${esc(s.t)}</div><p>${esc(s.a)}</p><div class="big">2. ${esc(s.b.t)}</div><p>${esc(s.b.a)}</p>`:k==='traduce'?`<div class="big">«${esc(TR[s.t])}»</div><p style="margin-top:10px">Respuesta: ${esc(s.t)}, ${esc(s.a)}</p>`:!S.rot&&!r.quiet&&!S.peek?`<p style="margin:10px 0"><button data-a="peek">Ver qué canción es</button></p>`:`<div class="big">${esc(s.t)}</div><p style="margin-top:6px">${esc(s.a)}${s.y&&!s.m?', '+s.y:''}</p>${s.m?`<p><b>Película: ${esc(s.m)} (${s.y})</b></p>`:''}${s.w?`<p><b>Suena la versión de ${esc(s.w)}</b></p>`:''}`}
-${r.turn?`<p><b>Turno de ${esc(turn())}</b></p>`:''}<p>${r.dj}</p>
+return`${top()}${disc(k==='cascos'?'♪':S.secs)}<section class="c"><small>${k==='cascos'?'Solo para quien canta':k==='mimica'?'Solo para quien hace la mímica':k==='antes'?'¿Cuál es más antigua?':'Solo para el DJ'}</small>${k==='antes'?`<div class="big">1. ${esc(s.t)}</div><p>${esc(s.a)}</p><div class="big">2. ${esc(s.b.t)}</div><p>${esc(s.b.a)}</p>`:k==='traduce'?`<div class="big">«${esc(TR[s.t])}»</div><p style="margin-top:10px">Respuesta: ${esc(s.t)}, ${esc(s.a)}</p>`:!S.rot&&!r.quiet&&!S.peek&&k!=='cascos'?`<p style="margin:10px 0"><button data-a="peek">Ver qué canción es</button></p>`:`<div class="big">${esc(s.t)}</div><p style="margin-top:6px">${esc(s.a)}${s.y&&!s.m?', '+s.y:''}</p>${s.m?`<p><b>Película: ${esc(s.m)} (${s.y})</b></p>`:''}${s.w?`<p><b>Suena la versión de ${esc(s.w)}</b></p>`:''}`}
+${k==='cascos'?`<div class="modo ${s.en?'si':'no'}">${s.en?'Puedes cantar la letra':'Solo tararear, sin letra'}</div>`:''}${r.turn?`<p><b>Turno de ${esc(turn())}</b></p>`:''}<p>${r.dj}</p>
 ${r.quiet?'':INSIDE&&s.v?`<div id="yt"></div><button class="main play" data-a="sound">Reproducir</button><p style="margin:12px 0 0"><a href="${u}" target="_blank" rel="noopener">Si no suena, ábrela en YouTube</a></p>`:`<a class="btn main play" data-a="open" href="${u}" target="_blank" rel="noopener">${s.v?'Poner la canción':'Buscar en YouTube'}</a>`}
-<button class="main" data-a="time" id="tb">Empezar la cuenta atrás</button><button class="main" data-a="reveal" style="background:#fff">Enseñar la respuesta</button><p style="margin:14px 0 0"><button data-a="skip">Cambiar de canción</button></p></section>`},
+${k==='cascos'?'':'<button class="main" data-a="time" id="tb">Empezar la cuenta atrás</button>'}<button class="main" data-a="reveal" style="background:#fff">Enseñar la respuesta</button><p style="margin:14px 0 0"><button data-a="skip">Cambiar de canción</button></p></section>`},
 answer:()=>{const s=S.cur;return`${top()}${s.b?`<section class="c"><small>La más antigua es la ${s.y<s.b.y?'primera':'segunda'}</small>${[s,s.b].sort((x,y)=>x.y-y.y).map(x=>`<div class="big" style="margin-top:10px">${esc(x.t)}</div><p style="margin:0">${esc(x.a)}, <b>${x.y}</b></p>`).join('')}${winner(s)}</section>`:`<section class="c"><div class="big">${esc(s.m||s.t)}</div><p style="margin:8px 0 0;font-size:21px">${s.m?`«${esc(s.t)}», `:''}${esc(s.a)}</p>${s.w?`<p style="margin:0">Sonaba la versión de ${esc(s.w)}</p>`:''}${s.y?`<div class="big yr">${s.y}</div>`:''}</section>`}
 <section id="who"><h2>¿Quién ha acertado?</h2>${S.teams.map((t,i)=>`<div class="pts"><b>${esc(t.n)}: ${t.p}</b><div class="row">${R[key()].g.map(([k,l])=>b('aw',i+','+k,l,S.aw[i+k])).join('')}</div></div>`).join('')}</section>
 <button class="main" data-a="next">${!last()?'Siguiente canción':S.tie||S.ri+1>=seq().length?'Ver quién gana':'Siguiente ronda'}</button>`},
 fin:()=>{const m=Math.max(...S.teams.map(t=>t.p)),w=S.teams.filter(t=>t.p===m);return`<h1>${w.length>1?'¡Empate!':'¡Tenemos ganador!'}</h1>${disc(m)}<section class="c"><div class="big">${w.map(t=>esc(t.n)).join(' y ')}</div>${w.length>1?'<button class="main" data-a="tie">Canción de desempate</button>':'<p style="margin:12px 0 0">El resto, ¡al agua!</p>'}</section>${score()}<button class="main" data-a="home">Volver al inicio</button>`}
 };
-function counts(){const c=document.getElementById('count');if(!c)return;c.textContent=`Sin estrenar: ${left(pool().filter(s=>s.v||s.own))} canciones, ${left(VER)} versiones, ${left(KAR)} karaokes y ${left(CINE)} bandas sonoras.`;const n=S.own.split('\n').filter(l=>l.trim()).length,o=own().length;document.getElementById('ownn').textContent=n?`${o} añadidas${n>o?`; ${n-o} sin entender, revisa los guiones`:''}`:''}
+function counts(){const c=document.getElementById('count');if(!c)return;c.textContent=`Sin estrenar: ${left(pool().filter(s=>s.v||s.own))} canciones, ${left(VER)} versiones, ${left([...KAR,...KARI])} karaokes y ${left(CINE)} bandas sonoras.`;const n=S.own.split('\n').filter(l=>l.trim()).length,o=own().length;document.getElementById('ownn').textContent=n?`${o} añadidas${n>o?`; ${n-o} sin entender, revisa los guiones`:''}`:''}
 function render(up){
   // Al dar puntos no se toca el reproductor, para que la canción no se corte
   if(!up&&S.view==='answer'&&document.getElementById('win')){const d=document.createElement('div');d.innerHTML=V.answer();for(const q of['.top','#who'])app.querySelector(q).innerHTML=d.querySelector(q).innerHTML;return save()}
   const o=[...app.querySelectorAll('details[open]')].map(e=>e.id);app.innerHTML=V[S.view]();o.forEach(i=>{const e=document.getElementById(i);if(e)e.open=true});counts();tick();if(up)scrollTo(0,0);save()}
-function next(){if(key()==='rayo'){S.log=[];S.done=0;return go('ray')}if(key()==='antes')return go('play');go(S.rot||key()==='mimica'?'dj':'play')}
+function next(){if(key()==='rayo'){S.log=[];S.done=0;return go('ray')}if(key()==='antes')return go('play');go(S.rot||key()==='mimica'||key()==='cascos'?'dj':'play')}
 function go(v){S.sure=0;S.view=v;render(true)}
 function beep(){try{[0,.25,.5].forEach(d=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=660;g.gain.value=.25;o.connect(g).connect(ac.destination);o.start(ac.currentTime+d);o.stop(ac.currentTime+d+.15)})}catch{}}
 function tick(){
@@ -539,7 +568,7 @@ const A={
 ray(){audio();S.log=[];S.end=Date.now()+60000;beeped=false;render(true)},
 hit(v){if(!S.end||Date.now()>=S.end)return tick();const e=S.end;S.log.push({t:S.cur.t,a:S.cur.a,ok:+v});draw();S.end=e;render()},
 fix(v){const x=S.log[v];x.ok=x.ok?0:1;S.teams[S.si%S.teams.length].p+=x.ok?1:-1;render()},
-sound(){const e=S.cur.v,x=key()==='intro'?'&end=5':'';document.getElementById('yt').innerHTML=frame(e,x);if(key()!=='letra')A.time()},
+sound(){const e=S.cur.v,x=key()==='intro'?'&end=5':'';document.getElementById('yt').innerHTML=frame(e,x);if(!['letra','cascos'].includes(key()))A.time()},
 add(){S.teams.push({n:'Equipo '+(S.teams.length+1),p:0});render()},
 del(v){S.teams.splice(+v,1);render()},
 round(v){stop();S.rounds=S.rounds.includes(v)?S.rounds.filter(r=>r!==v):[...S.rounds,v];render()},
@@ -550,7 +579,7 @@ start(){S.msg=!S.rounds.length?'Elige al menos una ronda.':!pool().length?'Elige
 resume(){go(S.back||'round')},
 go(){S.si=0;draw();next()},
 see(){go('play')},
-open(){audio();S.wait=key()==='letra'?0:1;save()},
+open(){audio();S.wait=['letra','cascos'].includes(key())?0:1;save()},
 peek(){S.peek=1;render()},
 rot(v){S.rot=+v;render()},
 wipe(){if(S.sure){S.party={};S.sure=0}else S.sure=1;render()},
@@ -575,7 +604,8 @@ const start=d=>{let l=null;try{l=JSON.parse(localStorage.getItem(KEY))}catch{}
   // Partidas guardadas de versiones anteriores: se conservan equipos, canciones propias y ya usadas
   S=structuredClone(DEF);if(s.v===4){s.v=5;s.rounds=[...s.rounds,'cine']}
   if(s.v===5){s.v=6;s.rounds=[...s.rounds,'antes','rayo']}
-  if(s.v===6)Object.assign(S,s);else for(const k of['rounds','per','teams','own','only','used','secs','lang'])if(s[k]!=null)S[k]=s[k];
+  if(s.v===6){s.v=7;s.rounds=[...s.rounds,'cascos']}
+  if(s.v===7)Object.assign(S,s);else for(const k of['rounds','per','teams','own','only','used','secs','lang'])if(s[k]!=null)S[k]=s[k];
   render()};
 hot?.snapshot?.(()=>S);
 hot?.ready?hot.ready(start):start(hot?.data??{});
