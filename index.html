@@ -435,7 +435,7 @@ rayo:{n:'Ronda relámpago',d:'Un equipo tiene 60 segundos. El DJ lee títulos y 
 // Fuera de Claude (en una web propia) la música puede sonar dentro de la página
 const INSIDE=/^https?:$/.test(location.protocol)&&!window.claude&&!/claude/.test(location.hostname);
 const HOW={
-antes:['Salen dos canciones. Decidid cuál es más antigua y contestad todos a la vez: levantad una mano para la primera y dos para la segunda.','Lee las dos en voz alta o enseña la pantalla. La respuesta no sale hasta que pulses, así que tú también puedes jugar.'],
+antes:['Salen dos canciones. Decidid cuál es más antigua y contestad todos a la vez: levantad una mano para la primera y dos para la segunda.','Lee las dos en voz alta o enseña la pantalla. La respuesta no sale hasta que pulses, así que tú también puedes jugar. Al resolver, suena la más antigua.'],
 rayo:['Cada equipo tiene 60 segundos. El DJ dice un título y vosotros quién la canta. Si no lo sabéis, decid «paso».','Lee el título en alto y toca «Acierto» o «Paso». Sale otra al momento. La respuesta está debajo del título.'],
 cine:['Escuchad la canción y decid de qué película es, quién la canta y de qué año es la película. Si no tiene letra, vale el compositor.','Pon la canción y vuelve aquí. Pide las tres respuestas a cada equipo.'],
 cantante:['Escuchad la canción y decid quién la canta. El título no puntúa.','Pon la canción y vuelve aquí. Cuando acabe el tiempo, pide la respuesta a cada equipo.'],
@@ -463,7 +463,7 @@ function fit(){
   let a=pool();
   if(k==='anio')a=a.filter(s=>s.y);
   if(k==='rayo')return(a.length?a:LIST).map(s=>({...s,k:'r'}));
-  if(k==='antes'){a=a.filter(s=>s.y);return(new Set(a.map(s=>s.y)).size>1?a:LIST).map(s=>({...s,k:'d'}))}
+  if(k==='antes'){a=a.filter(s=>s.y&&s.v);return(new Set(a.map(s=>s.y)).size>1?a:LIST.filter(s=>s.v)).map(s=>({...s,k:'d'}))}
   if(k==='traduce'){a=a.filter(s=>TR[s.t]&&s.g==='i');return a.length<size(k)?LIST.filter(s=>TR[s.t]&&s.g==='i'):a}
   if(r.quiet)return a.length?a:LIST;
   // Con música: solo canciones con su vídeo (y las vuestras)
@@ -488,6 +488,10 @@ return`<section><h2>Marcador de la fiesta</h2>${e.length?e.map(([n,x])=>`<div cl
 <p style="margin-top:12px" id="count"></p>${e.length?`<button data-a="wipe">${S.sure?'Toca otra vez para borrar':'Borrar marcador'}</button>`:''}</section>`}
 // Suma la partida al marcador de la fiesta
 function tally(fin){if(!S.on)return;S.on=0;const m=Math.max(...S.teams.map(t=>t.p));if(!m)return;S.teams.forEach(t=>{const x=S.party[t.n]??={p:0,w:0};x.p+=t.p;if(fin&&t.p===m)x.w++})}
+const frame=(v,x='')=>`<iframe title="Reproductor" src="https://www.youtube.com/embed/${v}?autoplay=1&playsinline=1&rel=0${x}" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+// La más antigua de la pareja suena al resolver
+function winner(s){const w=s.y<s.b.y?s:s.b,u=w.v?'https://www.youtube.com/watch?v='+w.v:'https://www.youtube.com/results?search_query='+encodeURIComponent(w.t+' '+w.a);
+return INSIDE&&w.v?`<div id="win" style="margin-top:14px">${frame(w.v)}</div><p style="margin:10px 0 0">Si no suena sola, toca el vídeo o <a href="${u}" target="_blank" rel="noopener">ábrela en YouTube</a>.</p>`:`<a class="btn main play" href="${u}" target="_blank" rel="noopener">Escuchar la ganadora</a>`}
 const V={
 home:()=>`<h1>Adivina la canción</h1>${disc('♪')}
 ${S.on?'<button class="main" data-a="resume">Seguir la partida</button>':''}<button class="main${S.on?' alt':''}" data-a="start">${S.on?'Empezar otra partida':'¡A jugar!'}</button><p class="err" role="alert">${S.msg}</p>
@@ -511,13 +515,16 @@ return`${top()}${disc(S.secs)}<section class="c"><small>${k==='mimica'?'Solo par
 ${r.turn?`<p><b>Turno de ${esc(turn())}</b></p>`:''}<p>${r.dj}</p>
 ${r.quiet?'':INSIDE&&s.v?`<div id="yt"></div><button class="main play" data-a="sound">Reproducir</button><p style="margin:12px 0 0"><a href="${u}" target="_blank" rel="noopener">Si no suena, ábrela en YouTube</a></p>`:`<a class="btn main play" data-a="open" href="${u}" target="_blank" rel="noopener">${s.v?'Poner la canción':'Buscar en YouTube'}</a>`}
 <button class="main" data-a="time" id="tb">Empezar la cuenta atrás</button><button class="main" data-a="reveal" style="background:#fff">Enseñar la respuesta</button><p style="margin:14px 0 0"><button data-a="skip">Cambiar de canción</button></p></section>`},
-answer:()=>{const s=S.cur;return`${top()}${s.b?`<section class="c"><small>La más antigua es la ${s.y<s.b.y?'primera':'segunda'}</small>${[s,s.b].sort((x,y)=>x.y-y.y).map(x=>`<div class="big" style="margin-top:10px">${esc(x.t)}</div><p style="margin:0">${esc(x.a)}, <b>${x.y}</b></p>`).join('')}</section>`:`<section class="c"><div class="big">${esc(s.m||s.t)}</div><p style="margin:8px 0 0;font-size:21px">${s.m?`«${esc(s.t)}», `:''}${esc(s.a)}</p>${s.w?`<p style="margin:0">Sonaba la versión de ${esc(s.w)}</p>`:''}${s.y?`<div class="big yr">${s.y}</div>`:''}</section>`}
-<section><h2>¿Quién ha acertado?</h2>${S.teams.map((t,i)=>`<div class="pts"><b>${esc(t.n)}: ${t.p}</b><div class="row">${R[key()].g.map(([k,l])=>b('aw',i+','+k,l,S.aw[i+k])).join('')}</div></div>`).join('')}</section>
+answer:()=>{const s=S.cur;return`${top()}${s.b?`<section class="c"><small>La más antigua es la ${s.y<s.b.y?'primera':'segunda'}</small>${[s,s.b].sort((x,y)=>x.y-y.y).map(x=>`<div class="big" style="margin-top:10px">${esc(x.t)}</div><p style="margin:0">${esc(x.a)}, <b>${x.y}</b></p>`).join('')}${winner(s)}</section>`:`<section class="c"><div class="big">${esc(s.m||s.t)}</div><p style="margin:8px 0 0;font-size:21px">${s.m?`«${esc(s.t)}», `:''}${esc(s.a)}</p>${s.w?`<p style="margin:0">Sonaba la versión de ${esc(s.w)}</p>`:''}${s.y?`<div class="big yr">${s.y}</div>`:''}</section>`}
+<section id="who"><h2>¿Quién ha acertado?</h2>${S.teams.map((t,i)=>`<div class="pts"><b>${esc(t.n)}: ${t.p}</b><div class="row">${R[key()].g.map(([k,l])=>b('aw',i+','+k,l,S.aw[i+k])).join('')}</div></div>`).join('')}</section>
 <button class="main" data-a="next">${!last()?'Siguiente canción':S.tie||S.ri+1>=seq().length?'Ver quién gana':'Siguiente ronda'}</button>`},
 fin:()=>{const m=Math.max(...S.teams.map(t=>t.p)),w=S.teams.filter(t=>t.p===m);return`<h1>${w.length>1?'¡Empate!':'¡Tenemos ganador!'}</h1>${disc(m)}<section class="c"><div class="big">${w.map(t=>esc(t.n)).join(' y ')}</div>${w.length>1?'<button class="main" data-a="tie">Canción de desempate</button>':'<p style="margin:12px 0 0">El resto, ¡al agua!</p>'}</section>${score()}<button class="main" data-a="home">Volver al inicio</button>`}
 };
 function counts(){const c=document.getElementById('count');if(!c)return;c.textContent=`Sin estrenar: ${left(pool().filter(s=>s.v||s.own))} canciones, ${left(VER)} versiones, ${left(KAR)} karaokes y ${left(CINE)} bandas sonoras.`;const n=S.own.split('\n').filter(l=>l.trim()).length,o=own().length;document.getElementById('ownn').textContent=n?`${o} añadidas${n>o?`; ${n-o} sin entender, revisa los guiones`:''}`:''}
-function render(up){const o=[...app.querySelectorAll('details[open]')].map(e=>e.id);app.innerHTML=V[S.view]();o.forEach(i=>{const e=document.getElementById(i);if(e)e.open=true});counts();tick();if(up)scrollTo(0,0);save()}
+function render(up){
+  // Al dar puntos no se toca el reproductor, para que la canción no se corte
+  if(!up&&S.view==='answer'&&document.getElementById('win')){const d=document.createElement('div');d.innerHTML=V.answer();for(const q of['.top','#who'])app.querySelector(q).innerHTML=d.querySelector(q).innerHTML;return save()}
+  const o=[...app.querySelectorAll('details[open]')].map(e=>e.id);app.innerHTML=V[S.view]();o.forEach(i=>{const e=document.getElementById(i);if(e)e.open=true});counts();tick();if(up)scrollTo(0,0);save()}
 function next(){if(key()==='rayo'){S.log=[];S.done=0;return go('ray')}if(key()==='antes')return go('play');go(S.rot||key()==='mimica'?'dj':'play')}
 function go(v){S.sure=0;S.view=v;render(true)}
 function beep(){try{[0,.25,.5].forEach(d=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=660;g.gain.value=.25;o.connect(g).connect(ac.destination);o.start(ac.currentTime+d);o.stop(ac.currentTime+d+.15)})}catch{}}
@@ -532,7 +539,7 @@ const A={
 ray(){audio();S.log=[];S.end=Date.now()+60000;beeped=false;render(true)},
 hit(v){if(!S.end||Date.now()>=S.end)return tick();const e=S.end;S.log.push({t:S.cur.t,a:S.cur.a,ok:+v});draw();S.end=e;render()},
 fix(v){const x=S.log[v];x.ok=x.ok?0:1;S.teams[S.si%S.teams.length].p+=x.ok?1:-1;render()},
-sound(){const e=S.cur.v,x=key()==='intro'?'&end=5':'';document.getElementById('yt').innerHTML=`<iframe title="Reproductor" src="https://www.youtube.com/embed/${e}?autoplay=1&playsinline=1&rel=0${x}" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>`;if(key()!=='letra')A.time()},
+sound(){const e=S.cur.v,x=key()==='intro'?'&end=5':'';document.getElementById('yt').innerHTML=frame(e,x);if(key()!=='letra')A.time()},
 add(){S.teams.push({n:'Equipo '+(S.teams.length+1),p:0});render()},
 del(v){S.teams.splice(+v,1);render()},
 round(v){stop();S.rounds=S.rounds.includes(v)?S.rounds.filter(r=>r!==v):[...S.rounds,v];render()},
