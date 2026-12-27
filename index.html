@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <title>Adivina la canción</title>
-<meta name="claude:search" content="Juego de fiesta por equipos con rondas musicales: quién canta, de qué año es, seguir la letra con karaoke, versiones, cinco segundos, mímica, títulos traducidos, bandas sonoras, qué va antes, relámpago y karaoke con cascos. Una persona hace de DJ, pone cada canción, ya elegida, en YouTube, y el juego lleva la cuenta atrás, el marcador y el total de varios días. Aspecto de fiesta en la piscina con un vinilo flotador. También: quiz musical, trivial de música, tipo Hitster.">
+<meta name="claude:search" content="Juego de fiesta por equipos con rondas musicales: quién canta, de qué año es, seguir la letra con karaoke, versiones, cinco segundos, mímica, títulos traducidos, bandas sonoras, qué va antes, relámpago, cantar con cascos y canción rápida o lenta. Una persona hace de DJ, pone cada canción, ya elegida, en YouTube, y el juego lleva la cuenta atrás, el marcador y el total de varios días. Aspecto de fiesta en la piscina con un vinilo flotador. También: quiz musical, trivial de música, tipo Hitster.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titan+One&family=Nunito:wght@600;800&display=swap">
 <style>
@@ -233,6 +233,85 @@ Llamando a la Tierra|M-Clan|1999|e
 Caraluna|Bacilos|2002|e
 No es lo mismo|Alejandro Sanz|2003|e
 El universo sobre mí|Amaral|2005|e
+Te quiero, te quiero|Nino Bravo|1970|e
+Gwendolyne|Julio Iglesias|1970|e
+Un beso y una flor|Nino Bravo|1972|e
+Soy un truhán, soy un señor|Julio Iglesias|1977|e
+Vivir así es morir de amor|Camilo Sesto|1978|e
+Groenlandia|Zombies|1980|e
+Pongamos que hablo de Madrid|Joaquín Sabina|1980|e
+Como una ola|Rocío Jurado|1981|e
+Amante bandido|Miguel Bosé|1984|e
+Lobo-hombre en París|La Unión|1984|e
+Marinero de luces|Isabel Pantoja|1985|e
+La puerta de Alcalá|Ana Belén y Víctor Manuel|1986|e
+Me cuesta tanto olvidarte|Mecano|1986|e
+Cruz de navajas|Mecano|1986|e
+Bamboleo|Gipsy Kings|1987|e
+El límite|La Frontera|1989|e
+Rayando el sol|Maná|1990|e
+Maldito duende|Héroes del Silencio|1990|e
+Chiquilla|Seguridad Social|1991|e
+20 de abril|Celtas Cortos|1991|e
+Oye mi amor|Maná|1992|e
+Y nos dieron las diez|Joaquín Sabina|1992|e
+Inevitable|Shakira|1998|e
+Como Camarón|Estopa|1999|e
+19 días y 500 noches|Joaquín Sabina|1999|e
+Partiendo la pana|Estopa|2001|e
+Entra en mi vida|Sin Bandera|2001|e
+Mariposa traicionera|Maná|2002|e
+La casa por el tejado|Fito & Fitipaldis|2003|e
+Eres|Café Tacvba|2003|e
+Malo|Bebe|2004|e
+Por la boca vive el pez|Fito & Fitipaldis|2006|e
+Ni una sola palabra|Paulina Rubio|2006|e
+Labios compartidos|Maná|2006|e
+Limón y sal|Julieta Venegas|2006|e
+Satisfaction|The Rolling Stones|1965|i
+Hey Jude|The Beatles|1968|i
+Imagine|John Lennon|1971|i
+We Are the Champions|Queen|1977|i
+Another One Bites the Dust|Queen|1980|i
+Call Me|Blondie|1980|i
+Tainted Love|Soft Cell|1981|i
+Africa|Toto|1982|i
+Do You Really Want to Hurt Me|Culture Club|1982|i
+Careless Whisper|George Michael|1984|i
+I Just Called to Say I Love You|Stevie Wonder|1984|i
+Losing My Religion|R.E.M.|1991|i
+Nothing Else Matters|Metallica|1991|i
+All That She Wants|Ace of Base|1992|i
+The Sign|Ace of Base|1993|i
+Basket Case|Green Day|1994|i
+Ironic|Alanis Morissette|1995|i
+Bitter Sweet Symphony|The Verve|1997|i
+Tubthumping|Chumbawamba|1997|i
+Ray of Light|Madonna|1998|i
+Say My Name|Destiny's Child|1999|i
+It's My Life|Bon Jovi|2000|i
+Beautiful Day|U2|2000|i
+Lady (Hear Me Tonight)|Modjo|2000|i
+Fallin'|Alicia Keys|2001|i
+Without Me|Eminem|2002|i
+Hey Ya!|OutKast|2003|i
+Yeah!|Usher|2004|i
+Don't Cha|The Pussycat Dolls|2005|i
+You're Beautiful|James Blunt|2005|i
+SexyBack|Justin Timberlake|2006|i
+Rehab|Amy Winehouse|2006|i
+Grace Kelly|Mika|2007|i
+I Kissed a Girl|Katy Perry|2008|i
+Single Ladies|Beyoncé|2008|i
+Firework|Katy Perry|2010|i
+Someone Like You|Adele|2011|i
+Titanium|David Guetta y Sia|2011|i
+Get Lucky|Daft Punk y Pharrell Williams|2013|i
+Royals|Lorde|2013|i
+Wake Me Up|Avicii|2013|i
+Counting Stars|OneRepublic|2013|i
+Hello|Adele|2015|i
+Sorry|Justin Bieber|2015|i
 DtMF|Bad Bunny|2025|e`;
 const LIST=RAW.split('\n').map(l=>{const[t,a,y,g]=l.split('|');return{t,a,y:+y,g}});
 // Vídeos comprobados de YouTube: título | código | (cantante, si hay dos con el mismo título)
@@ -335,7 +414,9 @@ Me colé en una fiesta|Mecano|1982|p4gAiilP1H4
 Sin documentos|Los Rodríguez|1993|GlwHowdGlxA
 Zapatillas|El Canto del Loco|2005|0xXBwwaTzqc
 Princesas|Pereza|2005|rYEAMDo1qvQ`,'k');
-// Karaokes en inglés, para la ronda de los cascos
+// Vídeos que suenan en inglés aunque el artista cante en español, y los que no son ni español ni inglés
+const ING=['Waka Waka',"Livin' la vida loca"],OTRO=['Gangnam Style','Ai se eu te pego'];
+// Karaokes en inglés, para «Sigue la letra» si se elige música internacional
 const KARI=mk(`Sweet Caroline|Neil Diamond|1969|2nW-V7uXTY0
 Bohemian Rhapsody|Queen|1975|goK6Nx5A9CE
 Hotel California|Eagles|1976|k7aQR_2UHL0
@@ -359,7 +440,7 @@ Viva la Vida|Coldplay|2008|UwJuiANBHBA
 Rolling in the Deep|Adele|2010|B3O1OlTWXSA
 Uptown Funk|Mark Ronson y Bruno Mars|2014|F3R6eJKAz4M
 Shape of You|Ed Sheeran|2017|rI5HNCgpWNo
-Dance Monkey|Tones and I|2019|NY40rZmPt2Q`,'k').map(s=>({...s,en:1}));
+Dance Monkey|Tones and I|2019|NY40rZmPt2Q`,'k'),karas=()=>S.lang==='i'?KARI:KAR;
 // Bandas sonoras: canción | cantante o compositor | año de la película | código | película
 const CINE=`My Heart Will Go On|Céline Dion|1997|9bFHsd3o1w0|Titanic
 Ghostbusters|Ray Parker Jr.|1984|Fe93CLbHjxQ|Los cazafantasmas
@@ -458,11 +539,13 @@ traduce:{n:'Título traducido',d:'El DJ lee el título traducido al español. Ha
 cine:{n:'Bandas sonoras',d:'Suena una canción de película. Hay que decir la película, quién la canta y de qué año es.',dj:'Pon la canción. Al volver aquí, la cuenta atrás empieza sola.',g:[['m','Película +1'],['a','Cantante o compositor +1'],['y1','Año más cercano +1'],['y2','Año exacto +2']],list:CINE},
 antes:{n:'¿Qué va antes?',d:'Salen dos canciones y hay que decir cuál es más antigua. Sin música.',dj:'Lee las dos canciones en voz alta o enseña la pantalla: aquí no sale la respuesta.',g:[['c','Acierto +1']],quiet:1,u:'parejas'},
 rayo:{n:'Ronda relámpago',d:'Un equipo tiene 60 segundos. El DJ lee títulos y ellos dicen quién la canta. Sin música.',dj:'',g:[['r','Cada acierto +1']],quiet:1,turn:1},
-cascos:{n:'Karaoke con cascos',d:'Alguien canta con cascos y el resto solo oye su voz. En español solo puede tararear; en inglés puede cantar.',dj:'Ponte los cascos antes de darle al play. Sigue hasta acabar el primer estribillo.',g:[C,K],turn:1}};
+cascos:{n:'Canta con cascos',d:'Alguien escucha la canción con cascos y canta encima. El resto solo oye su voz. En español solo puede tararear; en inglés puede cantar.',dj:'Ponte los cascos antes de darle al play. Sigue hasta acabar el primer estribillo.',g:[C,K],turn:1},
+velo:{n:'Rápida o lenta',d:'La canción suena muy rápida o muy lenta. ¿Cuál es?',dj:'',g:[C,K]}};
 // Fuera de Claude (en una web propia) la música puede sonar dentro de la página
 const INSIDE=/^https?:$/.test(location.protocol)&&!window.claude&&!/claude/.test(location.hostname);
 const HOW={
-cascos:['Una persona se pone los cascos y canta. Los demás solo oís su voz, sin música. Si la canción es en español, solo puede tararear. Si es en inglés, puede cantar la letra. Adivina su equipo y, si falla, hay rebote para los demás.','Conecta los cascos y pasa el móvil a quien canta. La pantalla le dice si puede cantar o solo tararear. Cuando acabe, enseña la respuesta.'],
+velo:['La canción suena al doble de velocidad o a la mitad. Decid qué canción es y quién la canta.','Pon la canción: la velocidad ya está elegida. Si nadie la acierta, ponla a velocidad normal.'],
+cascos:['Una persona escucha la canción con cascos y canta a la vez. Los demás solo oís su voz, sin música. Si la canción es en español, solo puede tararear, aunque esté oyendo la letra. Si es en inglés, puede cantar la letra. Adivina su equipo y, si falla, hay rebote para los demás.','Conecta los cascos y pasa el móvil a quien canta. La pantalla le dice si puede cantar o solo tararear. Cuando acabe, enseña la respuesta.'],
 antes:['Salen dos canciones. Decidid cuál es más antigua y contestad todos a la vez: levantad una mano para la primera y dos para la segunda.','Lee las dos en voz alta o enseña la pantalla. La respuesta no sale hasta que pulses, así que tú también puedes jugar. Al resolver, suena la más antigua.'],
 rayo:['Cada equipo tiene 60 segundos. El DJ dice un título y vosotros quién la canta. Si no lo sabéis, decid «paso».','Lee el título en alto y toca «Acierto» o «Paso». Sale otra al momento. La respuesta está debajo del título.'],
 cine:['Escuchad la canción y decid de qué película es, quién la canta y de qué año es la película. Si no tiene letra, vale el compositor.','Pon la canción y vuelve aquí. Pide las tres respuestas a cada equipo.'],
@@ -473,37 +556,61 @@ version:['Suena una canción conocida, pero la canta otra persona. Decid qué ca
 intro:['Solo suena el principio. Decid qué canción es y quién la canta.','Pon la canción, cuenta cinco segundos y párala.'],
 mimica:['Una persona del equipo representa el título con gestos: sin hablar, sin cantar y sin señalar letras. Solo adivina su equipo.','Pasa el móvil a quien hace la mímica. Cuando haya visto la canción, empieza la cuenta atrás.'],
 traduce:['Escuchad el título traducido al español y decid cuál es la canción de verdad y quién la canta.','Lee en voz alta solo la traducción, que sale en grande.']};
+if(INSIDE){const x=document.createElement('script');x.src='https://www.youtube.com/iframe_api';document.head.append(x)}
 const KEY='adivina-cancion-1',app=document.getElementById('app'),hot=window.claude?.hot;
-const DEF={v:7,log:[],done:0,view:'home',teams:[{n:'Flotadores',p:0},{n:'Manguitos',p:0}],rounds:['cantante','anio','letra','version','cine','antes','rayo','cascos'],per:3,ri:0,si:0,on:0,tie:0,decs:['80','90','00','10'],lang:'t',secs:30,own:'',only:0,used:[],party:{},rot:0,peek:0,wait:0,sure:0,cur:null,aw:{},end:0,msg:''};
-let S,ac,beeped=true;
+const DEF={v:9,log:[],done:0,view:'home',teams:[{n:'Flotadores',p:0},{n:'Manguitos',p:0}],rounds:['cantante','anio','letra','version','cine','antes','rayo','cascos','velo'],per:3,ri:0,si:0,on:0,tie:0,decs:['80','90','00','10'],lang:'t',secs:30,own:'',only:0,used:[],game:[],fast:[],sure2:0,rate:1,party:{},rot:0,peek:0,wait:0,sure:0,cur:null,aw:{},end:0,msg:''};
+let S,ac,beeped=true,player=null,watch=0;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 const own=()=>S.own.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{let v='';l=l.replace(/\s*[-–—]?\s*https?:\/\/\S*?(?:youtu\.be\/|[?&]v=)([\w-]{11})\S*/,(_,x)=>{v=x;return''});const p=l.split(/\s+[-–—]\s+/);let y=0;if(p.length>1&&/^\d{4}$/.test(p.at(-1)))y=+p.pop();return p.length>1?{t:p[0],a:p.slice(1).join(' - '),y,v,own:1}:null}).filter(Boolean);
 const pool=()=>{const o=own();return S.only&&o.length?o:[...LIST.filter(s=>S.decs.includes(dec(s.y))&&(S.lang==='t'||s.g===S.lang)),...o]};
-const id=s=>(s.k||'')+s.t+'|'+s.a;
+// La misma canción cuenta una sola vez, sea original, versión, karaoke o de película
+const id=s=>s.t+'|'+s.a;
+// En cuántas listas sale: se gastan primero las que solo están en una
+const N={};for(const l of[LIST.filter(s=>s.v),VER,KAR,KARI,CINE])for(const s of l)N[id(s)]=(N[id(s)]||0)+(l===VER||l===KAR?3:1);
 const seq=()=>Object.keys(R).filter(k=>S.rounds.includes(k));
 const key=()=>S.tie?'intro':seq()[S.ri];
 // En las rondas por turnos, todos los equipos juegan las mismas veces
 const size=k=>S.tie?1:k==='rayo'?S.teams.length:R[k].turn?Math.ceil(S.per/S.teams.length)*S.teams.length:S.per;
 const turn=()=>S.teams[S.si%S.teams.length].n;
+// Listas de donde sale cada ronda, por orden: si en la primera no quedan sin usar, se pasa a la siguiente
 function fit(){
-  const k=key(),r=R[k];if(r.list)return r.list;
-  if(k==='cascos')return Math.floor(S.si/S.teams.length)%2?KARI:KAR;
-  let a=pool();
-  if(k==='anio')a=a.filter(s=>s.y);
-  if(k==='rayo')return(a.length?a:LIST).map(s=>({...s,k:'r'}));
-  if(k==='antes'){a=a.filter(s=>s.y&&s.v);return(new Set(a.map(s=>s.y)).size>1?a:LIST.filter(s=>s.v)).map(s=>({...s,k:'d'}))}
-  if(k==='traduce'){a=a.filter(s=>TR[s.t]&&s.g==='i');return a.length<size(k)?LIST.filter(s=>TR[s.t]&&s.g==='i'):a}
-  if(r.quiet)return a.length?a:LIST;
+  const k=key(),lang=s=>S.lang==='t'||s.g===S.lang,p=pool(),solo=S.only&&own().length;
+  const plus=(...l)=>solo?[p,...l]:[...l];
+  // Los karaokes que también son versión, los últimos
+  if(k==='letra'){const v=VER.map(id),no=l=>l.filter(s=>!v.includes(id(s)));return S.lang==='t'?[no(KAR),no(KARI),KAR]:[no(karas()),karas()]}
+  if(R[k].list)return[R[k].list];
+  // Con cascos: canciones originales. Una vuelta en español y otra en inglés
+  if(k==='cascos'){const en=Math.floor(S.si/S.teams.length)%2,l=LIST.filter(s=>s.v&&!OTRO.includes(s.t)&&(s.g==='i'||ING.includes(s.t))==en).map(s=>en?{...s,en:1}:s);return[l.filter(s=>S.decs.includes(dec(s.y))),l]}
+  if(k==='traduce'){const t=LIST.filter(s=>TR[s.t]&&s.g==='i');return[t.filter(s=>!s.v&&S.decs.includes(dec(s.y))),t.filter(s=>!s.v),t]}
+  // Sin música: solo las que no están en ninguna otra ronda, para no gastar las demás
+  if(k==='rayo'||k==='mimica')return solo?[p]:[p.filter(s=>!N[id(s)]),LIST.filter(s=>!N[id(s)]&&lang(s))];
   // Con música: solo canciones con su vídeo (y las vuestras)
-  a=a.filter(s=>s.v||s.own);
-  return a.length?a:LIST.filter(s=>s.v);
+  const v=p.filter(s=>k==='antes'?s.v&&s.y:k==='anio'?(s.v||s.own)&&s.y:s.v||s.own),all=LIST.filter(s=>s.v&&lang(s));
+  if(solo&&v.length)return[v];
+  // Si quedan pocas en un idioma, se guardan para «Canta con cascos»
+  const q=g=>v.filter(s=>s.g===g&&!S.used.includes(id(s))),e=q('e'),n=q('i');
+  return e.length<5&&n.length>4?[n,v,all]:n.length<5&&e.length>4?[e,v,all]:[v,all];
 }
+// Elige una canción: primero las no usadas; si se acaban, la que hace más tiempo que salió y nunca una de esta partida
+function pick(tiers,ok=()=>true,h=S.used){
+  for(const t of tiers){let f=t.filter(s=>ok(s)&&!h.includes(id(s))&&!S.game.includes(id(s)));
+    if(f.length){const m=Math.min(...f.map(s=>N[id(s)]||1));f=f.filter(s=>(N[id(s)]||1)===m);return f[Math.floor(Math.random()*f.length)]}}
+  const all=tiers.flat().filter(ok);if(!all.length)return null;
+  const g=all.filter(s=>!S.game.includes(id(s)));
+  return(g.length?g:all).sort((x,y)=>h.indexOf(id(x))-h.indexOf(id(y)))[0];
+}
+const mark=s=>{const i=id(s);S.used=S.used.filter(u=>u!==i);S.used.push(i);if(!S.game.includes(i))S.game.push(i)};
 function draw(){
-  const all=fit();let f=all.filter(s=>!S.used.includes(id(s)));
-  if(!f.length){S.used=S.used.filter(u=>!all.some(s=>id(s)===u));f=all.filter(s=>all.length<2||!S.cur||id(s)!==id(S.cur))}
-  S.cur=f[Math.floor(Math.random()*f.length)];S.used.push(id(S.cur));
-  if(key()==='antes'){const o=all.filter(s=>s.y!==S.cur.y),n=o.filter(s=>{const d=Math.abs(s.y-S.cur.y);return d>1&&d<11}),q=n.length?n:o;S.cur={...S.cur,b:q[Math.floor(Math.random()*q.length)]}}S.end=0;S.aw={};S.peek=S.wait=0;
+  const t=fit();
+  // La relámpago no cuenta para las repetidas: lleva su propia lista
+  if(key()==='rayo'){const s=pick(t,()=>true,S.fast)||LIST[0],i=id(s);S.fast=[...S.fast.filter(u=>u!==i),i];S.cur=s;S.end=0;S.aw={};S.peek=S.wait=0;return}
+  let s=pick(t)||pick([LIST.filter(s=>s.v)]);mark(s);
+  if(key()==='antes'){const fresh=x=>!S.used.includes(id(x)),post=x=>x.y>s.y+1&&x.y<s.y+11,o=[pool().filter(x=>!N[id(x)]&&x.y),LIST.filter(x=>!N[id(x)]),LIST];
+    // Pareja: la más antigua lleva vídeo, para que suene al resolver. La otra, mejor sin vídeo, así no se gastan
+    const b=(o.flat().some(x=>post(x)&&fresh(x))&&pick(o,x=>post(x)&&fresh(x)))||pick(o,x=>x.y>s.y);
+    if(b){mark(b);s=Math.random()<.5?{...s,b}:{...b,b:s}}else{const c=pick([LIST.filter(x=>x.v&&x.y<s.y)]);mark(c);s={...s,b:c}}}
+  S.cur=s;S.end=0;S.aw={};S.peek=S.wait=0;S.rate=key()==='velo'?(Math.random()<.5?.5:2):1;
 }
 const b=(act,val,txt,on)=>`<button data-a="${act}" data-v="${val}" aria-pressed="${!!on}">${txt}</button>`;
 const disc=x=>`<div class="disc" id="disc"><div class="vin"><div class="hub" id="hub">${x}</div></div></div>`;
@@ -514,7 +621,7 @@ const last=()=>S.si+1>=size(key());
 const left=a=>a.filter(s=>!S.used.includes(id(s))).length;
 function party(){const e=Object.entries(S.party).sort((a,b)=>b[1].w-a[1].w||b[1].p-a[1].p);
 return`<section><h2>Marcador de la fiesta</h2>${e.length?e.map(([n,x])=>`<div class="sc"><b>${esc(n)}</b><small>${x.w} ${x.w===1?'victoria':'victorias'}</small><span>${x.p}</span></div>`).join(''):'<p>Aquí se irán sumando los puntos de todas las partidas. No cambies los nombres de los equipos entre un día y otro.</p>'}
-<p style="margin-top:12px" id="count"></p>${e.length?`<button data-a="wipe">${S.sure?'Toca otra vez para borrar':'Borrar marcador'}</button>`:''}</section>`}
+<p style="margin:12px 0" id="count"></p><button data-a="fresh" style="margin:0 8px 8px 0">${S.sure2?'Toca otra vez para reiniciar':'Reiniciar canciones usadas'}</button>${e.length?`<button data-a="wipe">${S.sure?'Toca otra vez para borrar':'Borrar marcador'}</button>`:''}</section>`}
 // Suma la partida al marcador de la fiesta
 function tally(fin){if(!S.on)return;S.on=0;const m=Math.max(...S.teams.map(t=>t.p));if(!m)return;S.teams.forEach(t=>{const x=S.party[t.n]??={p:0,w:0};x.p+=t.p;if(fin&&t.p===m)x.w++})}
 const frame=(v,x='')=>`<iframe title="Reproductor" src="https://www.youtube.com/embed/${v}?autoplay=1&playsinline=1&rel=0${x}" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
@@ -540,22 +647,23 @@ ray:()=>{const s=S.cur,ok=S.log.filter(x=>x.ok).length,w=esc(turn());return S.do
 :S.end?`${top()}${disc('')}<section class="c"><small>¿Quién la canta?</small><div class="big">${esc(s.t)}</div><p style="margin-top:6px">${esc(s.a)}</p><button class="main" data-a="hit" data-v="1">Acierto</button><button class="main alt" data-a="hit" data-v="0">Paso</button><p style="margin:14px 0 0"><b>Aciertos: ${ok}</b></p></section>`
 :`${top()}${disc(60)}<section class="c"><small>Turno de</small><div class="big">${w}</div><p style="margin-top:12px">¿Preparados? El tiempo empieza al pulsar.</p><button class="main" data-a="ray">Empezar</button></section>${score()}`},
 play:()=>{const s=S.cur,k=key(),r=R[k],u=s.v?'https://www.youtube.com/watch?v='+s.v:'https://www.youtube.com/results?search_query='+encodeURIComponent(s.t+' '+s.a);
-return`${top()}${disc(k==='cascos'?'♪':S.secs)}<section class="c"><small>${k==='cascos'?'Solo para quien canta':k==='mimica'?'Solo para quien hace la mímica':k==='antes'?'¿Cuál es más antigua?':'Solo para el DJ'}</small>${k==='antes'?`<div class="big">1. ${esc(s.t)}</div><p>${esc(s.a)}</p><div class="big">2. ${esc(s.b.t)}</div><p>${esc(s.b.a)}</p>`:k==='traduce'?`<div class="big">«${esc(TR[s.t])}»</div><p style="margin-top:10px">Respuesta: ${esc(s.t)}, ${esc(s.a)}</p>`:!S.rot&&!r.quiet&&!S.peek&&k!=='cascos'?`<p style="margin:10px 0"><button data-a="peek">Ver qué canción es</button></p>`:`<div class="big">${esc(s.t)}</div><p style="margin-top:6px">${esc(s.a)}${s.y&&!s.m?', '+s.y:''}</p>${s.m?`<p><b>Película: ${esc(s.m)} (${s.y})</b></p>`:''}${s.w?`<p><b>Suena la versión de ${esc(s.w)}</b></p>`:''}`}
-${k==='cascos'?`<div class="modo ${s.en?'si':'no'}">${s.en?'Puedes cantar la letra':'Solo tararear, sin letra'}</div>`:''}${r.turn?`<p><b>Turno de ${esc(turn())}</b></p>`:''}<p>${r.dj}</p>
-${r.quiet?'':INSIDE&&s.v?`<div id="yt"></div><button class="main play" data-a="sound">Reproducir</button><p style="margin:12px 0 0"><a href="${u}" target="_blank" rel="noopener">Si no suena, ábrela en YouTube</a></p>`:`<a class="btn main play" data-a="open" href="${u}" target="_blank" rel="noopener">${s.v?'Poner la canción':'Buscar en YouTube'}</a>`}
+return`${top()}${disc(k==='cascos'?'♪':S.secs)}<section class="c"><small>${k==='cascos'?'Solo para quien canta':k==='mimica'?'Solo para quien hace la mímica':k==='antes'?'¿Cuál es más antigua?':'Solo para el DJ'}</small><div id="pk">${k==='antes'?`<div class="big">1. ${esc(s.t)}</div><p>${esc(s.a)}</p><div class="big">2. ${esc(s.b.t)}</div><p>${esc(s.b.a)}</p>`:k==='traduce'?`<div class="big">«${esc(TR[s.t])}»</div><p style="margin-top:10px">Respuesta: ${esc(s.t)}, ${esc(s.a)}</p>`:!S.rot&&!r.quiet&&!S.peek&&k!=='cascos'?`<p style="margin:10px 0"><button data-a="peek">Ver qué canción es</button></p>`:`<div class="big">${esc(s.t)}</div><p style="margin-top:6px">${esc(s.a)}${s.y&&!s.m?', '+s.y:''}</p>${s.m?`<p><b>Película: ${esc(s.m)} (${s.y})</b></p>`:''}${s.w?`<p><b>Suena la versión de ${esc(s.w)}</b></p>`:''}`}</div>
+${k==='cascos'?`<div class="modo ${s.en?'si':'no'}">${s.en?'Puedes cantar la letra':'Solo tararear, sin letra'}</div>`:''}${r.turn?`<p><b>Turno de ${esc(turn())}</b></p>`:''}${k==='velo'?`<div class="modo si">${S.rate===2?'Muy rápida':'Muy lenta'}</div>${INSIDE?'<p>Dale al play: la velocidad se pone sola.</p>':`<p>En YouTube, toca la rueda de ajustes, «Velocidad de reproducción» y elige <b>${S.rate===2?'2':'0,5'}</b>.</p>`}`:`<p>${r.dj}</p>`}
+${r.quiet?'':INSIDE&&s.v?`<div id="yt"></div><button class="main play" data-a="sound">Reproducir</button><p id="ws" role="status" style="margin:10px 0 0"></p>${k==='velo'?'<button data-a="normal">Ponerla a velocidad normal</button>':''}<p style="margin:12px 0 0"><a href="${u}" target="_blank" rel="noopener">Si no suena, ábrela en YouTube</a></p>`:`<a class="btn main play" data-a="open" href="${u}" target="_blank" rel="noopener">${s.v?'Poner la canción':'Buscar en YouTube'}</a>`}
 ${k==='cascos'?'':'<button class="main" data-a="time" id="tb">Empezar la cuenta atrás</button>'}<button class="main" data-a="reveal" style="background:#fff">Enseñar la respuesta</button><p style="margin:14px 0 0"><button data-a="skip">Cambiar de canción</button></p></section>`},
 answer:()=>{const s=S.cur;return`${top()}${s.b?`<section class="c"><small>La más antigua es la ${s.y<s.b.y?'primera':'segunda'}</small>${[s,s.b].sort((x,y)=>x.y-y.y).map(x=>`<div class="big" style="margin-top:10px">${esc(x.t)}</div><p style="margin:0">${esc(x.a)}, <b>${x.y}</b></p>`).join('')}${winner(s)}</section>`:`<section class="c"><div class="big">${esc(s.m||s.t)}</div><p style="margin:8px 0 0;font-size:21px">${s.m?`«${esc(s.t)}», `:''}${esc(s.a)}</p>${s.w?`<p style="margin:0">Sonaba la versión de ${esc(s.w)}</p>`:''}${s.y?`<div class="big yr">${s.y}</div>`:''}</section>`}
 <section id="who"><h2>¿Quién ha acertado?</h2>${S.teams.map((t,i)=>`<div class="pts"><b>${esc(t.n)}: ${t.p}</b><div class="row">${R[key()].g.map(([k,l])=>b('aw',i+','+k,l,S.aw[i+k])).join('')}</div></div>`).join('')}</section>
 <button class="main" data-a="next">${!last()?'Siguiente canción':S.tie||S.ri+1>=seq().length?'Ver quién gana':'Siguiente ronda'}</button>`},
 fin:()=>{const m=Math.max(...S.teams.map(t=>t.p)),w=S.teams.filter(t=>t.p===m);return`<h1>${w.length>1?'¡Empate!':'¡Tenemos ganador!'}</h1>${disc(m)}<section class="c"><div class="big">${w.map(t=>esc(t.n)).join(' y ')}</div>${w.length>1?'<button class="main" data-a="tie">Canción de desempate</button>':'<p style="margin:12px 0 0">El resto, ¡al agua!</p>'}</section>${score()}<button class="main" data-a="home">Volver al inicio</button>`}
 };
-function counts(){const c=document.getElementById('count');if(!c)return;c.textContent=`Sin estrenar: ${left(pool().filter(s=>s.v||s.own))} canciones, ${left(VER)} versiones, ${left([...KAR,...KARI])} karaokes y ${left(CINE)} bandas sonoras.`;const n=S.own.split('\n').filter(l=>l.trim()).length,o=own().length;document.getElementById('ownn').textContent=n?`${o} añadidas${n>o?`; ${n-o} sin entender, revisa los guiones`:''}`:''}
+function counts(){const c=document.getElementById('count');if(!c)return;c.textContent=`Sin estrenar: ${left(pool().filter(s=>s.v||s.own))} canciones, ${left(VER)} versiones, ${left(karas())} karaokes y ${left(CINE)} bandas sonoras.`;const n=S.own.split('\n').filter(l=>l.trim()).length,o=own().length;document.getElementById('ownn').textContent=n?`${o} añadidas${n>o?`; ${n-o} sin entender, revisa los guiones`:''}`:''}
 function render(up){
+  if(!up&&S.view==='play'&&document.querySelector('#yt iframe')){const d=document.createElement('div');d.innerHTML=V.play();for(const q of['.top','#pk'])app.querySelector(q).innerHTML=d.querySelector(q).innerHTML;return save()}
   // Al dar puntos no se toca el reproductor, para que la canción no se corte
   if(!up&&S.view==='answer'&&document.getElementById('win')){const d=document.createElement('div');d.innerHTML=V.answer();for(const q of['.top','#who'])app.querySelector(q).innerHTML=d.querySelector(q).innerHTML;return save()}
   const o=[...app.querySelectorAll('details[open]')].map(e=>e.id);app.innerHTML=V[S.view]();o.forEach(i=>{const e=document.getElementById(i);if(e)e.open=true});counts();tick();if(up)scrollTo(0,0);save()}
 function next(){if(key()==='rayo'){S.log=[];S.done=0;return go('ray')}if(key()==='antes')return go('play');go(S.rot||key()==='mimica'||key()==='cascos'?'dj':'play')}
-function go(v){S.sure=0;S.view=v;render(true)}
+function go(v){S.sure=S.sure2=0;S.view=v;render(true)}
 function beep(){try{[0,.25,.5].forEach(d=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=660;g.gain.value=.25;o.connect(g).connect(ac.destination);o.start(ac.currentTime+d);o.stop(ac.currentTime+d+.15)})}catch{}}
 function tick(){
   if(S.view==='ray'&&S.end){const l=Math.max(0,Math.ceil((S.end-Date.now())/1000));document.getElementById('hub').textContent=l;document.getElementById('disc').classList.toggle('spin',l>0);
@@ -568,20 +676,31 @@ const A={
 ray(){audio();S.log=[];S.end=Date.now()+60000;beeped=false;render(true)},
 hit(v){if(!S.end||Date.now()>=S.end)return tick();const e=S.end;S.log.push({t:S.cur.t,a:S.cur.a,ok:+v});draw();S.end=e;render()},
 fix(v){const x=S.log[v];x.ok=x.ok?0:1;S.teams[S.si%S.teams.length].p+=x.ok?1:-1;render()},
-sound(){const e=S.cur.v,x=key()==='intro'?'&end=5':'';document.getElementById('yt').innerHTML=frame(e,x);if(!['letra','cascos'].includes(key()))A.time()},
+sound(){audio();const k=key(),timed=!['letra','cascos'].includes(k),box=document.getElementById('yt'),ws=document.getElementById('ws'),api=window.YT&&YT.Player;
+  box.innerHTML=frame(S.cur.v,(api?'&enablejsapi=1&origin='+encodeURIComponent(location.origin):'')+(k==='intro'&&!api?'&end=5':''));
+  clearInterval(watch);player=null;S.end=0;
+  if(!api){if(timed)A.time();return}
+  // La cuenta atrás no empieza con el anuncio, sino cuando avanza la canción de verdad
+  const el=box.firstElementChild;let began=false;ws.textContent=timed?'Esperando a que empiece la canción. Si hay anuncio, no cuenta.':'';
+  player=new YT.Player(el,{events:{onReady:e=>{if(S.rate!==1)e.target.setPlaybackRate(S.rate)},onError:()=>{ws.textContent='Este vídeo no se puede ver aquí. Ábrelo en YouTube o cambia de canción.'}}});
+  const mine=player;watch=setInterval(()=>{if(!el.isConnected||player!==mine)return clearInterval(watch);let t=0,p=0;try{t=mine.getCurrentTime()||0;p=mine.getPlayerState()}catch{return}
+    if(!began&&p===1&&t>.2){began=true;ws.textContent='';if(S.rate!==1)mine.setPlaybackRate(S.rate);if(timed&&!S.end)A.time()}
+    if(began&&k==='intro'&&t>=5){mine.pauseVideo();clearInterval(watch)}},150)},
+normal(){S.rate=1;try{player.setPlaybackRate(1)}catch{}document.getElementById('ws').textContent='A velocidad normal.'},
 add(){S.teams.push({n:'Equipo '+(S.teams.length+1),p:0});render()},
 del(v){S.teams.splice(+v,1);render()},
 round(v){stop();S.rounds=S.rounds.includes(v)?S.rounds.filter(r=>r!==v):[...S.rounds,v];render()},
 per(v){stop();S.per=+v;render()},
 lang(v){S.lang=v;render()},secs(v){S.secs=+v;render()},only(){S.only=S.only?0:1;render()},
 dec(v){S.decs=S.decs.includes(v)?S.decs.filter(d=>d!==v):[...S.decs,v];render()},
-start(){S.msg=!S.rounds.length?'Elige al menos una ronda.':!pool().length?'Elige al menos una década o añade canciones.':'';if(S.msg)return render();tally(0);S.sure=0;S.teams.forEach((t,i)=>{t.p=0;t.n=t.n.trim()||'Equipo '+(i+1)});S.on=1;S.ri=S.si=S.tie=0;go('round')},
+start(){S.msg=!S.rounds.length?'Elige al menos una ronda.':!pool().length?'Elige al menos una década o añade canciones.':'';if(S.msg)return render();tally(0);S.sure=0;S.teams.forEach((t,i)=>{t.p=0;t.n=t.n.trim()||'Equipo '+(i+1)});S.on=1;S.game=[];S.ri=S.si=S.tie=0;go('round')},
 resume(){go(S.back||'round')},
 go(){S.si=0;draw();next()},
 see(){go('play')},
 open(){audio();S.wait=['letra','cascos'].includes(key())?0:1;save()},
 peek(){S.peek=1;render()},
 rot(v){S.rot=+v;render()},
+fresh(){if(S.sure2){S.used=[];S.fast=[];S.sure2=0}else S.sure2=1;render()},
 wipe(){if(S.sure){S.party={};S.sure=0}else S.sure=1;render()},
 time(){audio();S.wait=0;S.end=Date.now()+S.secs*1000;beeped=false;tick();save()},
 reveal(){S.end=0;go('answer')},
@@ -605,7 +724,12 @@ const start=d=>{let l=null;try{l=JSON.parse(localStorage.getItem(KEY))}catch{}
   S=structuredClone(DEF);if(s.v===4){s.v=5;s.rounds=[...s.rounds,'cine']}
   if(s.v===5){s.v=6;s.rounds=[...s.rounds,'antes','rayo']}
   if(s.v===6){s.v=7;s.rounds=[...s.rounds,'cascos']}
-  if(s.v===7)Object.assign(S,s);else for(const k of['rounds','per','teams','own','only','used','secs','lang'])if(s[k]!=null)S[k]=s[k];
+  if(s.v===7){s.v=8;
+    // Las usadas de antes llevaban una letra delante según la ronda
+    const M={};for(const x of[...LIST,...VER,...KAR,...KARI,...CINE])for(const q of['k','v','p','r','d',''])M[q+id(x)]=id(x);
+    s.used=[...new Set((s.used||[]).map(u=>M[u]||u))]}
+  if(s.v===8){s.v=9;s.rounds=[...s.rounds,'velo']}
+  if(s.v===9)Object.assign(S,s);else for(const k of['rounds','per','teams','own','only','used','secs','lang'])if(s[k]!=null)S[k]=s[k];
   render()};
 hot?.snapshot?.(()=>S);
 hot?.ready?hot.ready(start):start(hot?.data??{});
