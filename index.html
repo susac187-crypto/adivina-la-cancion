@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Adivina la canción</title>
+<meta name="claude:search" content="Juego de fiesta por equipos con rondas musicales: quién canta, de qué año es, seguir la letra con karaoke, versiones, cinco segundos, mímica, títulos traducidos, bandas sonoras, qué va antes y relámpago. Una persona hace de DJ, pone cada canción, ya elegida, en YouTube, y el juego lleva la cuenta atrás, el marcador y el total de varios días. Aspecto de fiesta en la piscina con un vinilo flotador. También: quiz musical, trivial de música, tipo Hitster.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titan+One&family=Nunito:wght@600;800&display=swap">
+<style>
+:root{color-scheme:light;--agua:#0fb3c9;--hondo:#04505f;--coral:#e8364f;--sol:#ffd43b;--tinta:#06323c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;color:var(--tinta);font:600 17px/1.45 Nunito,system-ui,sans-serif;overflow-x:clip;background:var(--agua) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='160' fill='none' stroke='%2362d8e4' stroke-width='5' stroke-linecap='round'%3E%3Cpath d='M-10 40q35-30 70 0t70 0 70 0 70 0M20 120q30-26 60 0t60 0M170 90q22-20 44 0t44 0'/%3E%3C/svg%3E")}
+main{max-width:620px;margin:auto;padding:20px 16px 48px}
+h1,h2,.big{font-family:"Titan One",Nunito,sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,11vw,52px);color:#fff;text-align:center;text-shadow:0 4px 0 var(--hondo)}
+h2{font-size:23px;margin-bottom:12px}
+p{margin:0 0 12px}small{font-size:14px}
+section{background:#fff;border-radius:24px;padding:20px;margin-top:16px;box-shadow:0 6px 0 var(--hondo)}
+button,.btn{font:800 17px/1.2 Nunito,sans-serif;min-height:48px;padding:10px 16px;border-radius:14px;border:2px solid var(--tinta);background:#fff;color:var(--tinta);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+button:focus-visible,.btn:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:4px solid var(--sol);outline-offset:2px}
+button[aria-pressed=true]{background:var(--hondo);color:#fff}
+.main{background:var(--sol);width:100%;min-height:60px;font-size:20px;margin-top:12px}
+.play{background:var(--coral);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}.row:last-child{margin-bottom:0}
+.lab{font-weight:800;margin-bottom:8px}
+input,textarea{font:600 17px Nunito,sans-serif;width:100%;min-height:48px;padding:10px 12px;border:2px solid var(--tinta);border-radius:14px;background:#fff;color:var(--tinta)}
+textarea{min-height:140px}
+.team{display:flex;gap:8px;margin-bottom:8px}.team button{flex:none;width:48px;padding:0}
+summary{font:400 21px "Titan One",sans-serif;cursor:pointer;min-height:44px;display:flex;align-items:center}summary::after{content:"+";margin-left:auto}details[open] summary::after{content:"–"}
+.disc{width:min(66vw,270px);aspect-ratio:1;margin:18px auto;border-radius:50%;padding:20px;position:relative;background:conic-gradient(var(--coral) 0 12.5%,#fff 0 25%,var(--coral) 0 37.5%,#fff 0 50%,var(--coral) 0 62.5%,#fff 0 75%,var(--coral) 0 87.5%,#fff 0);box-shadow:0 14px 0 #04505f66}
+.vin{height:100%;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#fff0 0 8%,#ffffff2e 13%,#fff0 18% 58%,#ffffff2e 63%,#fff0 68%),repeating-radial-gradient(circle,#191919 0 3px,#303030 4px 5px)}
+.hub{width:46%;aspect-ratio:1;border-radius:50%;background:var(--sol);display:grid;place-items:center;font:400 38px "Titan One",sans-serif}
+.spin .vin{animation:g 3s linear infinite}.spin .hub{animation:g 3s linear infinite reverse}@keyframes g{to{transform:rotate(1turn)}}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#fff;font-weight:800}
+.big{font-size:clamp(30px,9vw,44px);overflow-wrap:anywhere}.yr{color:var(--coral);font-size:clamp(56px,18vw,84px)}
+.c{text-align:center}
+.pts{border-top:2px solid #cfe9ed;padding:14px 0}.pts .row{margin:8px 0 0}.pts button{flex:1 1 44%}
+.sc{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:2px solid #cfe9ed}.sc b{flex:1;overflow-wrap:anywhere}.sc span{font:400 26px "Titan One",sans-serif;min-width:44px;text-align:center}.sc button{width:44px;min-height:44px;padding:0}
+.rd{display:block;width:100%;text-align:left;margin-bottom:8px;padding:12px 16px}.rd b{display:block;font-size:18px}.rd span{font-weight:600;font-size:15px}
+.play+p a{color:var(--hondo)}iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:14px;margin-top:8px}
+.top{flex-wrap:wrap}.top span{flex:1 1 100%}.top button{flex:1}.how{text-align:left;border-top:2px solid #cfe9ed;padding-top:14px}h3{font:800 18px Nunito,sans-serif;margin:0 0 2px}.how ul{margin:0;padding-left:20px}
+.alt{background:#fff}.err:empty{display:none}.sc small{flex:none}
+.err{color:#b3142d;font-weight:800}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><main id="app"></main>
+<script>
+{
+// Lista: título | cantante | año | e = en español, i = internacional
+const RAW=`La chica ye-yé|Concha Velasco|1965|e
+Black Is Black|Los Bravos|1966|i
+Mi gran noche|Raphael|1967|e
+Un rayo de sol|Los Diablos|1970|e
+Mediterráneo|Joan Manuel Serrat|1971|e
+Libre|Nino Bravo|1972|e
+Eva María|Fórmula V|1973|e
+Porque te vas|Jeanette|1974|e
+Bohemian Rhapsody|Queen|1975|i
+Dancing Queen|ABBA|1976|i
+Daddy Cool|Boney M.|1976|i
+Gavilán o paloma|Pablo Abraira|1977|e
+Stayin' Alive|Bee Gees|1977|i
+I Will Survive|Gloria Gaynor|1978|i
+Y.M.C.A.|Village People|1978|i
+September|Earth, Wind & Fire|1978|i
+Rasputin|Boney M.|1978|i
+Don't Stop 'Til You Get Enough|Michael Jackson|1979|i
+La chica de ayer|Nacha Pop|1980|e
+Hoy no me puedo levantar|Mecano|1981|e
+Me colé en una fiesta|Mecano|1982|e
+Bailando|Alaska y los Pegamoides|1982|e
+Eye of the Tiger|Survivor|1982|i
+Vamos a la playa|Righeira|1983|e
+Girls Just Want to Have Fun|Cyndi Lauper|1983|i
+Sweet Dreams (Are Made of This)|Eurythmics|1983|i
+Ni tú ni nadie|Alaska y Dinarama|1984|e
+Escuela de calor|Radio Futura|1984|e
+Wake Me Up Before You Go-Go|Wham!|1984|i
+Like a Virgin|Madonna|1984|i
+Devuélveme a mi chica|Hombres G|1985|e
+Venezia|Hombres G|1985|e
+A quién le importa|Alaska y Dinarama|1986|e
+Hijo de la luna|Mecano|1986|e
+Cien gaviotas|Duncan Dhu|1986|e
+The Final Countdown|Europe|1986|i
+Livin' on a Prayer|Bon Jovi|1986|i
+Voyage voyage|Desireless|1986|i
+Bad|Michael Jackson|1987|i
+I Wanna Dance with Somebody|Whitney Houston|1987|i
+Never Gonna Give You Up|Rick Astley|1987|i
+Don't Worry, Be Happy|Bobby McFerrin|1988|i
+Lambada|Kaoma|1989|i
+Bailar pegados|Sergio Dalma|1991|e
+Pisando fuerte|Alejandro Sanz|1991|e
+Así me gusta a mí|Chimo Bayo|1991|e
+Smells Like Teen Spirit|Nirvana|1991|i
+Rhythm Is a Dancer|Snap!|1992|i
+Macarena|Los del Río|1993|e
+What Is Love|Haddaway|1993|i
+The Rhythm of the Night|Corona|1993|i
+Estoy aquí|Shakira|1995|e
+La flaca|Jarabe de Palo|1996|e
+Lo echamos a suertes|Ella Baila Sola|1996|e
+Wannabe|Spice Girls|1996|i
+Corazón partío|Alejandro Sanz|1997|e
+Barbie Girl|Aqua|1997|i
+Everybody (Backstreet's Back)|Backstreet Boys|1997|i
+...Baby One More Time|Britney Spears|1998|i
+Believe|Cher|1998|i
+Cuéntame al oído|La Oreja de Van Gogh|1998|e
+Livin' la vida loca|Ricky Martin|1999|e
+La raja de tu falda|Estopa|1999|e
+Carolina|M-Clan|1999|e
+Mambo No. 5|Lou Bega|1999|i
+Sobreviviré|Mónica Naranjo|2000|e
+La bomba|King África|2000|e
+Yo quiero bailar|Sonia y Selena|2001|e
+Can't Get You Out of My Head|Kylie Minogue|2001|i
+Aserejé|Las Ketchup|2002|e
+Ave María|David Bisbal|2002|e
+A Dios le pido|Juanes|2002|e
+Europe's Living a Celebration|Rosa López|2002|i
+Rosas|La Oreja de Van Gogh|2003|e
+Dime|Beth|2003|e
+Dragostea din tei|O-Zone|2003|i
+Crazy in Love|Beyoncé y Jay-Z|2003|i
+Gasolina|Daddy Yankee|2004|e
+Antes muerta que sencilla|María Isabel|2004|e
+Zapatillas|El Canto del Loco|2005|e
+Caminando por la vida|Melendi|2005|e
+Princesas|Pereza|2005|e
+Hips Don't Lie|Shakira y Wyclef Jean|2006|i
+Umbrella|Rihanna y Jay-Z|2007|i
+Baila el Chiki-chiki|Rodolfo Chikilicuatre|2008|e
+Colgando en tus manos|Carlos Baute y Marta Sánchez|2008|e
+Poker Face|Lady Gaga|2008|i
+Viva la Vida|Coldplay|2008|i
+I Gotta Feeling|The Black Eyed Peas|2009|i
+Bad Romance|Lady Gaga|2009|i
+Waka Waka|Shakira|2010|e
+Danza kuduro|Don Omar y Lucenzo|2010|e
+Rolling in the Deep|Adele|2010|i
+Ai se eu te pego|Michel Teló|2011|i
+Call Me Maybe|Carly Rae Jepsen|2011|i
+Party Rock Anthem|LMFAO|2011|i
+Gangnam Style|PSY|2012|i
+Vivir mi vida|Marc Anthony|2013|e
+Happy|Pharrell Williams|2013|i
+Bailando|Enrique Iglesias|2014|e
+Tu jardín con enanitos|Melendi|2014|e
+Uptown Funk|Mark Ronson y Bruno Mars|2014|i
+Shake It Off|Taylor Swift|2014|i
+El mismo sol|Álvaro Soler|2015|e
+La gozadera|Gente de Zona y Marc Anthony|2015|e
+La bicicleta|Carlos Vives y Shakira|2016|e
+Sofía|Álvaro Soler|2016|e
+Despacito|Luis Fonsi y Daddy Yankee|2017|e
+Mi gente|J Balvin y Willy William|2017|e
+Shape of You|Ed Sheeran|2017|i
+Malamente|Rosalía|2018|e
+Lo malo|Aitana y Ana Guerra|2018|e
+Con altura|Rosalía y J Balvin|2019|e
+Blinding Lights|The Weeknd|2019|i
+Levitating|Dua Lipa|2020|i
+Tacones rojos|Sebastián Yatra|2021|e
+Todo de ti|Rauw Alejandro|2021|e
+Despechá|Rosalía|2022|e
+Formentera|Aitana y Nicki Nicole|2022|e
+Tití me preguntó|Bad Bunny|2022|e
+Quédate (Bzrp Music Sessions, Vol. 52)|Quevedo y Bizarrap|2022|e
+As It Was|Harry Styles|2022|i
+Shakira: Bzrp Music Sessions, Vol. 53|Shakira y Bizarrap|2023|e
+Potra salvaje|Isabel Aaiún|2023|e
+Flowers|Miley Cyrus|2023|i
+Si antes te hubiera conocido|Karol G|2024|e
+Espresso|Sabrina Carpenter|2024|i
+APT.|Rosé y Bruno Mars|2024|i
+Fiesta|Raffaella Carrà|1977|e
+Cadillac solitario|Loquillo y los Trogloditas|1983|e
+Insurrección|El Último de la Fila|1986|e
+Resistiré|Dúo Dinámico|1988|e
+Mil calles llevan hacia ti|La Guardia|1990|e
+Sin documentos|Los Rodríguez|1993|e
+Lamento boliviano|Enanitos Verdes|1994|e
+Zombie|The Cranberries|1994|i
+María|Ricky Martin|1995|e
+Gangsta's Paradise|Coolio|1995|i
+Wonderwall|Oasis|1995|i
+Freed from Desire|Gala|1996|i
+Y, ¿si fuera ella?|Alejandro Sanz|1997|e
+Torn|Natalie Imbruglia|1997|i
+My Heart Will Go On|Céline Dion|1997|i
+Depende|Jarabe de Palo|1998|e
+Ciega, sordomuda|Shakira|1998|e
+Molinos de viento|Mägo de Oz|1998|e
+I Want It That Way|Backstreet Boys|1999|i
+Genie in a Bottle|Christina Aguilera|1999|i
+Fiesta pagana|Mägo de Oz|2000|e
+Bye Bye Bye|*NSYNC|2000|i
+Suerte|Shakira|2001|e
+Dile que la quiero|David Civera|2001|e
+Murder on the Dancefloor|Sophie Ellis-Bextor|2001|i
+Corazón latino|David Bisbal|2002|e
+Cuando tú vas|Chenoa|2002|e
+Sin ti no soy nada|Amaral|2002|e
+Torero|Chayanne|2002|e
+Obsesión|Aventura|2002|e
+Sámbame|Upa Dance|2002|e
+La madre de José|El Canto del Loco|2002|e
+Complicated|Avril Lavigne|2002|i
+Bonito|Jarabe de Palo|2003|e
+Soldadito marinero|Fito & Fitipaldis|2003|e
+Puedes contar conmigo|La Oreja de Van Gogh|2003|e
+Where Is the Love?|The Black Eyed Peas|2003|i
+Bulería|David Bisbal|2004|e
+Volverá|El Canto del Loco|2005|e
+Marta, Sebas, Guille y los demás|Amaral|2005|e
+La tortura|Shakira y Alejandro Sanz|2005|e
+Rakata|Wisin y Yandel|2005|e
+Quiero ser|Amaia Montero|2008|e
+Solamente tú|Pablo Alborán|2010|e
+La culpa fue del cha cha chá|Gabinete Caligari|1989|e
+Voy a pasármelo bien|Hombres G|1989|e
+No me importa nada|Luz Casal|1989|e
+Sabor de amor|Danza Invisible|1988|e
+Mujer contra mujer|Mecano|1988|e
+Entre dos tierras|Héroes del Silencio|1990|e
+Cómo hemos cambiado|Presuntos Implicados|1991|e
+Cuéntame un cuento|Celtas Cortos|1991|e
+A un minuto de ti|Mikel Erentxun|1992|e
+Voy en un coche|Christina y los Subterráneos|1992|e
+Pero a tu lado|Los Secretos|1995|e
+Cómo repartimos los amigos|Ella Baila Sola|1998|e
+Llamando a la Tierra|M-Clan|1999|e
+Caraluna|Bacilos|2002|e
+No es lo mismo|Alejandro Sanz|2003|e
+El universo sobre mí|Amaral|2005|e
+DtMF|Bad Bunny|2025|e`;
+const LIST=RAW.split('\n').map(l=>{const[t,a,y,g]=l.split('|');return{t,a,y:+y,g}});
+// Vídeos comprobados de YouTube: título | código | (cantante, si hay dos con el mismo título)
+for(const l of `La culpa fue del cha cha chá|cozRkjztWBQ
+Voy a pasármelo bien|8gLUhCTvZco
+No me importa nada|YkS-ttHspLs
+Sabor de amor|fQPiDH9RNJ8
+Mujer contra mujer|wVSA2CEIQ7U
+Entre dos tierras|6wMMcCkRAsk
+Cómo hemos cambiado|6AGnxXFpyMQ
+Cuéntame un cuento|MM9zHF4e810
+A un minuto de ti|MIWB7GlzfXs
+Voy en un coche|8vkzHLNd5SA
+Pero a tu lado|K5PoEObhv_Y
+Cómo repartimos los amigos|0n-DurHAMgg
+Llamando a la Tierra|hLjAU4LWCqI
+Caraluna|-zgDXIi1uYw
+No es lo mismo|xNgTMDRoa60
+El universo sobre mí|NFary9e9jo0
+Pisando fuerte|GEBu-lFcO88
+Carolina|hEKJnaHwihw
+Colgando en tus manos|qExd-3oCTl4
+Aserejé|arZZw8NyPq8
+Volverá|uvEWuVrm1FU
+Hijo de la luna|iM9Nx7RYPqs
+Corazón partío|ZMUqIoDtSwc
+Never Gonna Give You Up|dQw4w9WgXcQ
+Dancing Queen|xFrGuyw1V8s
+Bohemian Rhapsody|fJ9rUzIMcZQ
+Stayin' Alive|I_izvAbhExY
+Y.M.C.A.|CS9OO0S5w2k
+Eye of the Tiger|btPJPFnesV4
+Girls Just Want to Have Fun|PIb6AZdTr-A
+The Final Countdown|9jK-NcRmVcw
+Livin' on a Prayer|lDK9QqIzhwk
+I Wanna Dance with Somebody|eH3giaIzONA
+Smells Like Teen Spirit|hTWKbfoikeg
+Rhythm Is a Dancer|JYIaWeVL1JM
+What Is Love|HEXWRTEbj1I
+Wannabe|gJLIiF15wjQ
+Barbie Girl|ZyhrYis509A
+Everybody (Backstreet's Back)|6M6samPEMpM
+...Baby One More Time|C-u5WLJ9Yk4
+Believe|nZXRV4MezEw
+Livin' la vida loca|p47fEXGabaY
+Mambo No. 5|EK_LN3XEcnw
+Can't Get You Out of My Head|c18441Eh_WE
+Crazy in Love|ViwtNLUqkMY
+Wonderwall|bx1Bh8ZvH84
+Umbrella|CvBfHwUxHIk
+Poker Face|bESGLojNYSo
+Viva la Vida|dvgZkm1xWPE
+I Gotta Feeling|uSD4vsh1zDA
+Waka Waka|pRpeEdMmmQ0
+Ai se eu te pego|hcm55lU9knw
+Call Me Maybe|fWNaR-rxAic
+Gangnam Style|9bZkp7q19f0
+Vivir mi vida|YXnjy5YlDwk
+Happy|ZbZSe6N_BXs
+Bailando|NUsoVlDFqZg|Enrique Iglesias
+Uptown Funk|OPf0YbXqDm0
+Despacito|kJQP7kiw5Fk
+La bicicleta|-UV0QGLmYys
+Hips Don't Lie|DUT5rEU6pqM
+Danza kuduro|7zp1TbLFPp8
+Gasolina|CCF1_jI8Prk
+La tortura|Dsp_8Lm1eSk
+I Want It That Way|4fndeDfaWCg
+Torn|VV1XWJN3nJo
+Complicated|5NPBIwQyPWE
+Murder on the Dancefloor|hAx6mYeC6pY
+Freed from Desire|p3l7fgvrEKM`.split('\n')){const[t,v,a]=l.split('|');LIST.find(s=>s.t===t&&(!a||s.a===a)).v=v}
+// Versiones y karaokes: título | cantante original | año | código | quién hace la versión
+const mk=(x,k)=>x.split('\n').map(l=>{const[t,a,y,v,w]=l.split('|');return{t,a,y:+y,v,w,k}});
+const VER=mk(`La flaca|Jarabe de Palo|1996|LiSFAaOJUnw|Santana y Juanes
+La chica de ayer|Nacha Pop|1980|W0NI7b4W-Us|Enrique Iglesias
+A quién le importa|Alaska y Dinarama|1986|x7BxX1aiq4Q|Thalía
+Corazón partío|Alejandro Sanz|1997|fAsojtMwB98|Margarita, la diosa de la cumbia
+Hijo de la luna|Mecano|1986|N3B9pIzyND4|VioletaPúrpura, en rock
+Black Is Black|Los Bravos|1966|fFiMD-JVwEw|Belle Epoque
+I Will Survive|Gloria Gaynor|1978|7KJjVMqNIgA|Cake
+Smells Like Teen Spirit|Nirvana|1991|RpB1yuQmp9I|Paul Anka
+Sweet Dreams (Are Made of This)|Eurythmics|1983|duzNSTw_AR4|Marilyn Manson
+Umbrella|Rihanna y Jay-Z|2007|URxzu8EFBVY|The Baseballs
+Zombie|The Cranberries|1994|9XaS93WMRQQ|Bad Wolves
+Smooth Criminal|Michael Jackson|1988|CDl9ZMfj6aE|Alien Ant Farm
+Bad Romance|Lady Gaga|2009|VCTOpdlZJ8U|Postmodern Jukebox
+My Heart Will Go On|Céline Dion|1997|oyiWQ3l66Nk|Postmodern Jukebox`,'v'),KAR=mk(`La raja de tu falda|Estopa|1999|enBGStvJzMA
+Sin ti no soy nada|Amaral|2002|l74cWsopq0Q
+Ave María|David Bisbal|2002|ka5YJSyN8lI
+Corazón partío|Alejandro Sanz|1997|FeaA7jSPSf8
+Rosas|La Oreja de Van Gogh|2003|v1f9nZMlco0
+20 de enero|La Oreja de Van Gogh|2003|jQs7wK84wIs
+La playa|La Oreja de Van Gogh|2000|EL9SRPfn8oM
+Deseos de cosas imposibles|La Oreja de Van Gogh|2006|deDNswVjHro
+Devuélveme a mi chica|Hombres G|1985|LsWYt2vDBJA
+A quién le importa|Alaska y Dinarama|1986|PD3in5baNDA
+Hijo de la luna|Mecano|1986|CxtHYMMMk_M
+Me colé en una fiesta|Mecano|1982|p4gAiilP1H4
+Sin documentos|Los Rodríguez|1993|GlwHowdGlxA
+Zapatillas|El Canto del Loco|2005|0xXBwwaTzqc
+Princesas|Pereza|2005|rYEAMDo1qvQ`,'k');
+// Bandas sonoras: canción | cantante o compositor | año de la película | código | película
+const CINE=`My Heart Will Go On|Céline Dion|1997|9bFHsd3o1w0|Titanic
+Ghostbusters|Ray Parker Jr.|1984|Fe93CLbHjxQ|Los cazafantasmas
+I Will Always Love You|Whitney Houston|1992|3JWTaaS7LdU|El guardaespaldas
+You're the One That I Want|John Travolta y Olivia Newton-John|1978|7oKPYe53h78|Grease
+(I've Had) The Time of My Life|Bill Medley y Jennifer Warnes|1987|4BQLE_RrTSU|Dirty Dancing
+Take My Breath Away|Berlin|1986|Bx51eegLTY8|Top Gun
+Flashdance... What a Feeling|Irene Cara|1983|ILWSp0m9G2U|Flashdance
+Eye of the Tiger|Survivor|1982|btPJPFnesV4|Rocky III
+I Don't Want to Miss a Thing|Aerosmith|1998|JkK8g6FMEXE|Armageddon
+Oh, Pretty Woman|Roy Orbison|1990|3KFvoDDs0XM|Pretty Woman
+Men in Black|Will Smith|1997|fiBLgEx6svA|Men in Black
+The Power of Love|Huey Lewis & The News|1985|wBl2QGAIx1s|Regreso al futuro
+Lose Yourself|Eminem|2002|_Yhyp-_hX2s|8 millas
+Skyfall|Adele|2012|DeumyOzKqgI|Skyfall
+Shallow|Lady Gaga y Bradley Cooper|2018|bo_efYhYU2A|Ha nacido una estrella
+When You Say Nothing at All|Ronan Keating|1999|AuJrEBtmM1Q|Notting Hill
+Lady Marmalade|Christina Aguilera, Lil' Kim, Mýa y P!nk|2001|RQa7SvVCdZk|Moulin Rouge
+Footloose|Kenny Loggins|1984|ltrMfT4Qz5Y|Footloose
+See You Again|Wiz Khalifa y Charlie Puth|2015|RgKAFK5djSk|Fast & Furious 7
+Dance the Night|Dua Lipa|2023|OiC1rgCPmUQ|Barbie
+Let It Go|Idina Menzel|2013|L0MK7qz13bU|Frozen
+Tema principal de Piratas del Caribe|Klaus Badelt y Hans Zimmer|2003|27mB8verLK8|Piratas del Caribe
+Tema principal de La guerra de las galaxias|John Williams|1977|_D0ZQPqeJkk|La guerra de las galaxias
+Tema principal de Parque Jurásico|John Williams|1993|D8zlUUrFK-M|Parque Jurásico
+Piensa en mí|Luz Casal|1991|nVnqwLbltfo|Tacones lejanos
+Apatrullando la ciudad|El Fary|1998|L6Xp8n315Tw|Torrente, el brazo tonto de la ley
+Volver|Estrella Morente|2006|QMrtEUXwvo8|Volver
+Este es el momento|Coque Malla|2018|rr79KgMnICY|Campeones
+Me llaman Calle|Manu Chao|2005|ADShq6DvnNY|Princesas`.split('\n').map(l=>{const[t,a,y,v,m]=l.split('|');return{t,a,y:+y,v,m,k:'p'}});
+const DEC=[['60','60 y 70'],['80','80'],['90','90'],['00','2000'],['10','2010'],['20','2020']];
+const dec=y=>y<1980?'60':String(Math.floor(y/10)%10)+'0';
+// Títulos traducidos para la ronda de traducción
+const TR=Object.fromEntries(`Black Is Black|El negro es negro
+Stayin' Alive|Seguir vivo
+Dancing Queen|Reina del baile
+Daddy Cool|Papá molón
+September|Septiembre
+Don't Stop 'Til You Get Enough|No pares hasta que tengas suficiente
+Eye of the Tiger|Ojo del tigre
+Girls Just Want to Have Fun|Las chicas solo quieren divertirse
+Sweet Dreams (Are Made of This)|Dulces sueños (están hechos de esto)
+Wake Me Up Before You Go-Go|Despiértame antes de irte
+Like a Virgin|Como una virgen
+The Final Countdown|La cuenta atrás final
+Livin' on a Prayer|Viviendo de una oración
+Bad|Malo
+I Wanna Dance with Somebody|Quiero bailar con alguien
+Never Gonna Give You Up|Nunca voy a renunciar a ti
+Don't Worry, Be Happy|No te preocupes, sé feliz
+Smells Like Teen Spirit|Huele a espíritu adolescente
+Rhythm Is a Dancer|El ritmo es un bailarín
+What Is Love|Qué es el amor
+The Rhythm of the Night|El ritmo de la noche
+Gangsta's Paradise|El paraíso del gánster
+Wonderwall|Muro de las maravillas
+Freed from Desire|Liberada del deseo
+Barbie Girl|Chica Barbie
+Torn|Desgarrada
+My Heart Will Go On|Mi corazón seguirá adelante
+...Baby One More Time|Cariño, una vez más
+Believe|Creer
+I Want It That Way|Lo quiero de esa manera
+Genie in a Bottle|Genio en una botella
+Bye Bye Bye|Adiós, adiós, adiós
+Can't Get You Out of My Head|No puedo sacarte de mi cabeza
+Murder on the Dancefloor|Asesinato en la pista de baile
+Complicated|Complicado
+Europe's Living a Celebration|Europa vive una celebración
+Where Is the Love?|¿Dónde está el amor?
+Crazy in Love|Locamente enamorada
+Hips Don't Lie|Las caderas no mienten
+Umbrella|Paraguas
+Poker Face|Cara de póker
+I Gotta Feeling|Tengo un presentimiento
+Bad Romance|Mal romance
+Rolling in the Deep|Rodando en lo profundo
+Ai se eu te pego|Ay, si te pillo
+Call Me Maybe|Llámame, quizás
+Happy|Feliz
+Shake It Off|Sacúdetelo
+Shape of You|La forma de ti
+Blinding Lights|Luces cegadoras
+As It Was|Como era
+Flowers|Flores`.split('\n').map(l=>l.split('|')));
+const C=['c','Canción +1'],K=['a','Cantante +1'];
+// Rondas: n nombre, d explicación, dj instrucciones, g puntos, q lo que se busca, turn = va por turnos
+const R={
+cantante:{n:'¿Quién canta?',d:'Suena la canción y hay que decir quién la canta.',dj:'Pon la canción. Al volver aquí, la cuenta atrás empieza sola.',g:[K]},
+anio:{n:'¿De qué año es?',d:'Suena la canción y cada equipo dice un año. Gana el más cercano.',dj:'Pon la canción y pide un año a cada equipo.',g:[['y1','Año más cercano +1'],['y2','Año exacto +2']]},
+letra:{n:'Sigue la letra',d:'Suena la música sin voz y el equipo canta la letra exacta, sin mirar la pantalla.',dj:'Dale al play y que canten hasta acabar el primer estribillo. Tú vas leyendo la letra en el vídeo.',g:[C,['l1','Letra casi +1'],['l2','Letra exacta +2']],list:KAR,turn:1},
+version:{n:'Versiones',d:'Suena una versión de otra persona. Hay que decir la canción y quién la canta en la original.',dj:'La versión ya está elegida.',g:[C,['a','Cantante original +1']],list:VER},
+intro:{n:'Cinco segundos',d:'Solo suenan los cinco primeros segundos. ¿Qué canción es?',dj:'Pon el principio, cuenta cinco y páralo.',g:[C,K]},
+mimica:{n:'Mímica',d:'Una persona representa el título sin hablar ni cantar y su equipo lo adivina.',dj:'Represéntala con gestos: sin hablar, sin cantar y sin señalar letras.',g:[['c','Canción +1']],turn:1,quiet:1},
+traduce:{n:'Título traducido',d:'El DJ lee el título traducido al español. Hay que decir la canción de verdad.',dj:'Lee en voz alta solo la traducción.',g:[C,K],quiet:1},
+cine:{n:'Bandas sonoras',d:'Suena una canción de película. Hay que decir la película, quién la canta y de qué año es.',dj:'Pon la canción. Al volver aquí, la cuenta atrás empieza sola.',g:[['m','Película +1'],['a','Cantante o compositor +1'],['y1','Año más cercano +1'],['y2','Año exacto +2']],list:CINE},
+antes:{n:'¿Qué va antes?',d:'Salen dos canciones y hay que decir cuál es más antigua. Sin música.',dj:'Lee las dos canciones en voz alta o enseña la pantalla: aquí no sale la respuesta.',g:[['c','Acierto +1']],quiet:1,u:'parejas'},
+rayo:{n:'Ronda relámpago',d:'Un equipo tiene 60 segundos. El DJ lee títulos y ellos dicen quién la canta. Sin música.',dj:'',g:[['r','Cada acierto +1']],quiet:1,turn:1}};
+// Fuera de Claude (en una web propia) la música puede sonar dentro de la página
+const INSIDE=/^https?:$/.test(location.protocol)&&!window.claude&&!/claude/.test(location.hostname);
+const HOW={
+antes:['Salen dos canciones. Decidid cuál es más antigua y contestad todos a la vez: levantad una mano para la primera y dos para la segunda.','Lee las dos en voz alta o enseña la pantalla. La respuesta no sale hasta que pulses, así que tú también puedes jugar.'],
+rayo:['Cada equipo tiene 60 segundos. El DJ dice un título y vosotros quién la canta. Si no lo sabéis, decid «paso».','Lee el título en alto y toca «Acierto» o «Paso». Sale otra al momento. La respuesta está debajo del título.'],
+cine:['Escuchad la canción y decid de qué película es, quién la canta y de qué año es la película. Si no tiene letra, vale el compositor.','Pon la canción y vuelve aquí. Pide las tres respuestas a cada equipo.'],
+cantante:['Escuchad la canción y decid quién la canta. El título no puntúa.','Pon la canción y vuelve aquí. Cuando acabe el tiempo, pide la respuesta a cada equipo.'],
+anio:['Escuchad la canción y acordad un año entre todo el equipo. Se dice en voz alta cuando acabe el tiempo.','Pon la canción y vuelve aquí. Apunta el año de cada equipo antes de enseñar la respuesta.'],
+letra:['Suena la música sin voz. El equipo al que le toca la canta con la letra exacta, sin mirar la pantalla.','Pon el karaoke y sigue la letra en el vídeo. Páralo al acabar el primer estribillo.'],
+version:['Suena una canción conocida, pero la canta otra persona. Decid qué canción es y quién la canta en la original.','Pon la versión, que ya está elegida, y vuelve aquí. Que nadie vea la pantalla.'],
+intro:['Solo suena el principio. Decid qué canción es y quién la canta.','Pon la canción, cuenta cinco segundos y párala.'],
+mimica:['Una persona del equipo representa el título con gestos: sin hablar, sin cantar y sin señalar letras. Solo adivina su equipo.','Pasa el móvil a quien hace la mímica. Cuando haya visto la canción, empieza la cuenta atrás.'],
+traduce:['Escuchad el título traducido al español y decid cuál es la canción de verdad y quién la canta.','Lee en voz alta solo la traducción, que sale en grande.']};
+const KEY='adivina-cancion-1',app=document.getElementById('app'),hot=window.claude?.hot;
+const DEF={v:6,log:[],done:0,view:'home',teams:[{n:'Flotadores',p:0},{n:'Manguitos',p:0}],rounds:['cantante','anio','letra','version','cine','antes','rayo'],per:3,ri:0,si:0,on:0,tie:0,decs:['80','90','00','10'],lang:'t',secs:30,own:'',only:0,used:[],party:{},rot:0,peek:0,wait:0,sure:0,cur:null,aw:{},end:0,msg:''};
+let S,ac,beeped=true;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const own=()=>S.own.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{let v='';l=l.replace(/\s*[-–—]?\s*https?:\/\/\S*?(?:youtu\.be\/|[?&]v=)([\w-]{11})\S*/,(_,x)=>{v=x;return''});const p=l.split(/\s+[-–—]\s+/);let y=0;if(p.length>1&&/^\d{4}$/.test(p.at(-1)))y=+p.pop();return p.length>1?{t:p[0],a:p.slice(1).join(' - '),y,v,own:1}:null}).filter(Boolean);
+const pool=()=>{const o=own();return S.only&&o.length?o:[...LIST.filter(s=>S.decs.includes(dec(s.y))&&(S.lang==='t'||s.g===S.lang)),...o]};
+const id=s=>(s.k||'')+s.t+'|'+s.a;
+const seq=()=>Object.keys(R).filter(k=>S.rounds.includes(k));
+const key=()=>S.tie?'intro':seq()[S.ri];
+// En las rondas por turnos, todos los equipos juegan las mismas veces
+const size=k=>S.tie?1:k==='rayo'?S.teams.length:R[k].turn?Math.ceil(S.per/S.teams.length)*S.teams.length:S.per;
+const turn=()=>S.teams[S.si%S.teams.length].n;
+function fit(){
+  const k=key(),r=R[k];if(r.list)return r.list;
+  let a=pool();
+  if(k==='anio')a=a.filter(s=>s.y);
+  if(k==='rayo')return(a.length?a:LIST).map(s=>({...s,k:'r'}));
+  if(k==='antes'){a=a.filter(s=>s.y);return(new Set(a.map(s=>s.y)).size>1?a:LIST).map(s=>({...s,k:'d'}))}
+  if(k==='traduce'){a=a.filter(s=>TR[s.t]&&s.g==='i');return a.length<size(k)?LIST.filter(s=>TR[s.t]&&s.g==='i'):a}
+  if(r.quiet)return a.length?a:LIST;
+  // Con música: solo canciones con su vídeo (y las vuestras)
+  a=a.filter(s=>s.v||s.own);
+  return a.length?a:LIST.filter(s=>s.v);
+}
+function draw(){
+  const all=fit();let f=all.filter(s=>!S.used.includes(id(s)));
+  if(!f.length){S.used=S.used.filter(u=>!all.some(s=>id(s)===u));f=all.filter(s=>all.length<2||!S.cur||id(s)!==id(S.cur))}
+  S.cur=f[Math.floor(Math.random()*f.length)];S.used.push(id(S.cur));
+  if(key()==='antes'){const o=all.filter(s=>s.y!==S.cur.y),n=o.filter(s=>{const d=Math.abs(s.y-S.cur.y);return d>1&&d<11}),q=n.length?n:o;S.cur={...S.cur,b:q[Math.floor(Math.random()*q.length)]}}S.end=0;S.aw={};S.peek=S.wait=0;
+}
+const b=(act,val,txt,on)=>`<button data-a="${act}" data-v="${val}" aria-pressed="${!!on}">${txt}</button>`;
+const disc=x=>`<div class="disc" id="disc"><div class="vin"><div class="hub" id="hub">${x}</div></div></div>`;
+const score=()=>`<section><h2>Marcador</h2>${S.teams.map((t,i)=>[t,i]).sort((x,y)=>y[0].p-x[0].p).map(([t,i])=>`<div class="sc"><b>${esc(t.n)}</b><button data-a="adj" data-v="${i},-1" aria-label="Quitar un punto">−</button><span>${t.p}</span><button data-a="adj" data-v="${i},1" aria-label="Sumar un punto">+</button></div>`).join('')}</section>`;
+const top=()=>`<div class="top"><span>${S.tie?'Desempate':R[key()].n+': '+(S.si+1)+' de '+size(key())}</span>${pass()}<button data-a="end">Terminar</button></div>`;
+const pass=()=>S.tie?'':`<button data-a="pass">${S.sure?'Toca otra vez para pasar':'Pasar de ronda'}</button>`;
+const last=()=>S.si+1>=size(key());
+const left=a=>a.filter(s=>!S.used.includes(id(s))).length;
+function party(){const e=Object.entries(S.party).sort((a,b)=>b[1].w-a[1].w||b[1].p-a[1].p);
+return`<section><h2>Marcador de la fiesta</h2>${e.length?e.map(([n,x])=>`<div class="sc"><b>${esc(n)}</b><small>${x.w} ${x.w===1?'victoria':'victorias'}</small><span>${x.p}</span></div>`).join(''):'<p>Aquí se irán sumando los puntos de todas las partidas. No cambies los nombres de los equipos entre un día y otro.</p>'}
+<p style="margin-top:12px" id="count"></p>${e.length?`<button data-a="wipe">${S.sure?'Toca otra vez para borrar':'Borrar marcador'}</button>`:''}</section>`}
+// Suma la partida al marcador de la fiesta
+function tally(fin){if(!S.on)return;S.on=0;const m=Math.max(...S.teams.map(t=>t.p));if(!m)return;S.teams.forEach(t=>{const x=S.party[t.n]??={p:0,w:0};x.p+=t.p;if(fin&&t.p===m)x.w++})}
+const V={
+home:()=>`<h1>Adivina la canción</h1>${disc('♪')}
+${S.on?'<button class="main" data-a="resume">Seguir la partida</button>':''}<button class="main${S.on?' alt':''}" data-a="start">${S.on?'Empezar otra partida':'¡A jugar!'}</button><p class="err" role="alert">${S.msg}</p>
+${party()}
+<section><h2>Equipos</h2>${S.teams.map((t,i)=>`<div class="team"><input id="team-${i}" data-team="${i}" aria-label="Nombre del equipo ${i+1}" maxlength="24" value="${esc(t.n)}">${S.teams.length>2&&!S.on?`<button data-a="del" data-v="${i}" aria-label="Quitar equipo">×</button>`:''}</div>`).join('')}
+${S.teams.length<8&&!S.on?'<button data-a="add">Añadir equipo</button>':''}</section>
+<section><details id="conf"><summary>Cambiar ajustes</summary><div class="lab">Rondas</div>${Object.entries(R).map(([k,r])=>`<button class="rd" data-a="round" data-v="${k}" aria-pressed="${S.rounds.includes(k)}"><b>${r.n}</b><span>${r.d}</span></button>`).join('')}
+<div class="lab" style="margin-top:18px">Canciones por ronda</div><div class="row">${[3,5,8].map(n=>b('per',n,n,S.per===n)).join('')}</div>
+<div class="lab">Tiempo</div><div class="row">${[15,30,60].map(n=>b('secs',n,n+' s',S.secs===n)).join('')}</div>
+<div class="lab">DJ</div><div class="row">${b('rot',0,'Siempre la misma persona',!S.rot)}${b('rot',1,'Vamos rotando',S.rot)}</div>
+<div class="lab">Décadas</div><div class="row">${DEC.map(d=>b('dec',d[0],d[1],S.decs.includes(d[0]))).join('')}</div>
+<div class="row">${b('lang','t','Todo',S.lang==='t')}${b('lang','e','En español',S.lang==='e')}${b('lang','i','Internacional',S.lang==='i')}</div></details></section>
+<section><details id="mine"><summary>Añadir vuestras canciones</summary><p>Una por línea, así: Título - Cantante - Año. Si pegas al final el enlace de YouTube, se abrirá ese vídeo.</p><textarea id="own" aria-label="Vuestras canciones" placeholder="Título - Cantante - 1998">${esc(S.own)}</textarea><p><small id="ownn"></small></p><div class="row">${b('only','','Jugar solo con las nuestras',S.only)}</div><small>Se guardan solo en este móvil. Guarda una copia en tus notas.</small></details></section>`,
+round:()=>`<div class="top"><span>Ronda ${S.ri+1} de ${seq().length}</span>${pass()}<button data-a="end">Terminar</button></div>${disc(S.ri+1)}<section class="c"><div class="big">${R[key()].n}</div><p style="margin-top:8px"><b>${key()==='rayo'?'60 segundos por equipo':size(key())+' '+(R[key()].u||'canciones')}. ${R[key()].turn?'Por turnos.':'Juegan todos los equipos.'}</b></p><div class="how"><h3>Equipos</h3><p>${HOW[key()][0]}</p><h3>DJ</h3><p>${HOW[key()][1]}</p><h3>Puntos</h3><ul>${R[key()].g.map(g=>`<li>${g[1].replace(/ \+(\d)$/,(_,n)=>': '+n+(n==='1'?' punto':' puntos'))}</li>`).join('')}</ul></div><button class="main" data-a="go">Empezar la ronda</button></section>${S.ri?score():''}`,
+dj:()=>{const m=key()==='mimica';return`${top()}${disc('?')}<section class="c"><div class="big">${m?'Pasa el móvil a quien hace la mímica':'Pasa el móvil al DJ'}</div>${R[key()].turn?`<p style="margin-top:12px"><b>Turno de ${esc(turn())}</b></p>`:''}<p style="margin-top:12px">${m?'Tiene que ser alguien de ese equipo.':'El DJ ve la respuesta, así que en esta canción no adivina.'} Que nadie más mire la pantalla.</p><button class="main" data-a="see">Ver la canción</button></section>${score()}`},
+ray:()=>{const s=S.cur,ok=S.log.filter(x=>x.ok).length,w=esc(turn());return S.done?`${top()}${disc(ok)}<section class="c"><div class="big">${w}</div><p style="margin:8px 0 0">${ok} ${ok===1?'acierto':'aciertos'} en 60 segundos</p></section>${S.log.length?`<section><h2>Repaso</h2><p>Si te has equivocado, toca la canción para cambiarla.</p>${S.log.map((x,i)=>`<button class="rd" data-a="fix" data-v="${i}" aria-pressed="${x.ok}"><b>${esc(x.t)}</b><span>${esc(x.a)}: ${x.ok?'acierto':'no'}</span></button>`).join('')}</section>`:''}<button class="main" data-a="next">${!last()?'Siguiente equipo':S.ri+1>=seq().length?'Ver quién gana':'Siguiente ronda'}</button>`
+:S.end?`${top()}${disc('')}<section class="c"><small>¿Quién la canta?</small><div class="big">${esc(s.t)}</div><p style="margin-top:6px">${esc(s.a)}</p><button class="main" data-a="hit" data-v="1">Acierto</button><button class="main alt" data-a="hit" data-v="0">Paso</button><p style="margin:14px 0 0"><b>Aciertos: ${ok}</b></p></section>`
+:`${top()}${disc(60)}<section class="c"><small>Turno de</small><div class="big">${w}</div><p style="margin-top:12px">¿Preparados? El tiempo empieza al pulsar.</p><button class="main" data-a="ray">Empezar</button></section>${score()}`},
+play:()=>{const s=S.cur,k=key(),r=R[k],u=s.v?'https://www.youtube.com/watch?v='+s.v:'https://www.youtube.com/results?search_query='+encodeURIComponent(s.t+' '+s.a);
+return`${top()}${disc(S.secs)}<section class="c"><small>${k==='mimica'?'Solo para quien hace la mímica':k==='antes'?'¿Cuál es más antigua?':'Solo para el DJ'}</small>${k==='antes'?`<div class="big">1. ${esc(s.t)}</div><p>${esc(s.a)}</p><div class="big">2. ${esc(s.b.t)}</div><p>${esc(s.b.a)}</p>`:k==='traduce'?`<div class="big">«${esc(TR[s.t])}»</div><p style="margin-top:10px">Respuesta: ${esc(s.t)}, ${esc(s.a)}</p>`:!S.rot&&!r.quiet&&!S.peek?`<p style="margin:10px 0"><button data-a="peek">Ver qué canción es</button></p>`:`<div class="big">${esc(s.t)}</div><p style="margin-top:6px">${esc(s.a)}${s.y&&!s.m?', '+s.y:''}</p>${s.m?`<p><b>Película: ${esc(s.m)} (${s.y})</b></p>`:''}${s.w?`<p><b>Suena la versión de ${esc(s.w)}</b></p>`:''}`}
+${r.turn?`<p><b>Turno de ${esc(turn())}</b></p>`:''}<p>${r.dj}</p>
+${r.quiet?'':INSIDE&&s.v?`<div id="yt"></div><button class="main play" data-a="sound">Reproducir</button><p style="margin:12px 0 0"><a href="${u}" target="_blank" rel="noopener">Si no suena, ábrela en YouTube</a></p>`:`<a class="btn main play" data-a="open" href="${u}" target="_blank" rel="noopener">${s.v?'Poner la canción':'Buscar en YouTube'}</a>`}
+<button class="main" data-a="time" id="tb">Empezar la cuenta atrás</button><button class="main" data-a="reveal" style="background:#fff">Enseñar la respuesta</button><p style="margin:14px 0 0"><button data-a="skip">Cambiar de canción</button></p></section>`},
+answer:()=>{const s=S.cur;return`${top()}${s.b?`<section class="c"><small>La más antigua es la ${s.y<s.b.y?'primera':'segunda'}</small>${[s,s.b].sort((x,y)=>x.y-y.y).map(x=>`<div class="big" style="margin-top:10px">${esc(x.t)}</div><p style="margin:0">${esc(x.a)}, <b>${x.y}</b></p>`).join('')}</section>`:`<section class="c"><div class="big">${esc(s.m||s.t)}</div><p style="margin:8px 0 0;font-size:21px">${s.m?`«${esc(s.t)}», `:''}${esc(s.a)}</p>${s.w?`<p style="margin:0">Sonaba la versión de ${esc(s.w)}</p>`:''}${s.y?`<div class="big yr">${s.y}</div>`:''}</section>`}
+<section><h2>¿Quién ha acertado?</h2>${S.teams.map((t,i)=>`<div class="pts"><b>${esc(t.n)}: ${t.p}</b><div class="row">${R[key()].g.map(([k,l])=>b('aw',i+','+k,l,S.aw[i+k])).join('')}</div></div>`).join('')}</section>
+<button class="main" data-a="next">${!last()?'Siguiente canción':S.tie||S.ri+1>=seq().length?'Ver quién gana':'Siguiente ronda'}</button>`},
+fin:()=>{const m=Math.max(...S.teams.map(t=>t.p)),w=S.teams.filter(t=>t.p===m);return`<h1>${w.length>1?'¡Empate!':'¡Tenemos ganador!'}</h1>${disc(m)}<section class="c"><div class="big">${w.map(t=>esc(t.n)).join(' y ')}</div>${w.length>1?'<button class="main" data-a="tie">Canción de desempate</button>':'<p style="margin:12px 0 0">El resto, ¡al agua!</p>'}</section>${score()}<button class="main" data-a="home">Volver al inicio</button>`}
+};
+function counts(){const c=document.getElementById('count');if(!c)return;c.textContent=`Sin estrenar: ${left(pool().filter(s=>s.v||s.own))} canciones, ${left(VER)} versiones, ${left(KAR)} karaokes y ${left(CINE)} bandas sonoras.`;const n=S.own.split('\n').filter(l=>l.trim()).length,o=own().length;document.getElementById('ownn').textContent=n?`${o} añadidas${n>o?`; ${n-o} sin entender, revisa los guiones`:''}`:''}
+function render(up){const o=[...app.querySelectorAll('details[open]')].map(e=>e.id);app.innerHTML=V[S.view]();o.forEach(i=>{const e=document.getElementById(i);if(e)e.open=true});counts();tick();if(up)scrollTo(0,0);save()}
+function next(){if(key()==='rayo'){S.log=[];S.done=0;return go('ray')}if(key()==='antes')return go('play');go(S.rot||key()==='mimica'?'dj':'play')}
+function go(v){S.sure=0;S.view=v;render(true)}
+function beep(){try{[0,.25,.5].forEach(d=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=660;g.gain.value=.25;o.connect(g).connect(ac.destination);o.start(ac.currentTime+d);o.stop(ac.currentTime+d+.15)})}catch{}}
+function tick(){
+  if(S.view==='ray'&&S.end){const l=Math.max(0,Math.ceil((S.end-Date.now())/1000));document.getElementById('hub').textContent=l;document.getElementById('disc').classList.toggle('spin',l>0);
+    if(!l){S.end=0;S.done=1;S.teams[S.si%S.teams.length].p+=S.log.filter(x=>x.ok).length;if(!beeped){beeped=true;beep()}render(true)}return}
+  if(S.view!=='play'||!S.end)return;const l=Math.max(0,Math.ceil((S.end-Date.now())/1000));document.getElementById('hub').textContent=l||'¡Ya!';document.getElementById('disc').classList.toggle('spin',l>0);document.getElementById('tb').textContent=l?'Reiniciar la cuenta':'¡Tiempo! Repetir la cuenta';if(!l&&!beeped){beeped=true;beep()}}
+// Cambiar las rondas a mitad de partida la da por terminada
+const stop=()=>tally(0);
+const audio=()=>{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch{}};
+const A={
+ray(){audio();S.log=[];S.end=Date.now()+60000;beeped=false;render(true)},
+hit(v){if(!S.end||Date.now()>=S.end)return tick();const e=S.end;S.log.push({t:S.cur.t,a:S.cur.a,ok:+v});draw();S.end=e;render()},
+fix(v){const x=S.log[v];x.ok=x.ok?0:1;S.teams[S.si%S.teams.length].p+=x.ok?1:-1;render()},
+sound(){const e=S.cur.v,x=key()==='intro'?'&end=5':'';document.getElementById('yt').innerHTML=`<iframe title="Reproductor" src="https://www.youtube.com/embed/${e}?autoplay=1&playsinline=1&rel=0${x}" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>`;if(key()!=='letra')A.time()},
+add(){S.teams.push({n:'Equipo '+(S.teams.length+1),p:0});render()},
+del(v){S.teams.splice(+v,1);render()},
+round(v){stop();S.rounds=S.rounds.includes(v)?S.rounds.filter(r=>r!==v):[...S.rounds,v];render()},
+per(v){stop();S.per=+v;render()},
+lang(v){S.lang=v;render()},secs(v){S.secs=+v;render()},only(){S.only=S.only?0:1;render()},
+dec(v){S.decs=S.decs.includes(v)?S.decs.filter(d=>d!==v):[...S.decs,v];render()},
+start(){S.msg=!S.rounds.length?'Elige al menos una ronda.':!pool().length?'Elige al menos una década o añade canciones.':'';if(S.msg)return render();tally(0);S.sure=0;S.teams.forEach((t,i)=>{t.p=0;t.n=t.n.trim()||'Equipo '+(i+1)});S.on=1;S.ri=S.si=S.tie=0;go('round')},
+resume(){go(S.back||'round')},
+go(){S.si=0;draw();next()},
+see(){go('play')},
+open(){audio();S.wait=key()==='letra'?0:1;save()},
+peek(){S.peek=1;render()},
+rot(v){S.rot=+v;render()},
+wipe(){if(S.sure){S.party={};S.sure=0}else S.sure=1;render()},
+time(){audio();S.wait=0;S.end=Date.now()+S.secs*1000;beeped=false;tick();save()},
+reveal(){S.end=0;go('answer')},
+skip(){draw();render(true)},
+aw(v){const[i,k]=v.split(','),n={c:1,a:1,m:1,y1:1,y2:2,l1:1,l2:2},t=S.teams[i],x=i+k,off=q=>{if(S.aw[i+q]){t.p-=n[q];delete S.aw[i+q]}};if(S.aw[x])off(k);else{const o={y1:'y2',y2:'y1',l1:'l2',l2:'l1'}[k];if(o)off(o);S.aw[x]=1;t.p+=n[k]}render()},
+adj(v){const[i,d]=v.split(',').map(Number);S.teams[i].p+=d;render()},
+pass(){if(!S.sure){S.sure=1;return render()}S.end=S.wait=0;if(S.ri+1>=seq().length)return go('fin');S.ri++;S.si=0;go('round')},
+next(){if(!last()){S.si++;draw();return next()}if(S.tie||S.ri+1>=seq().length)return go('fin');S.ri++;S.si=0;go('round')},
+tie(){S.tie=1;S.si=0;draw();next()},
+end(){S.back=S.view;S.end=0;go('home')},
+home(){tally(1);go('home')}
+};
+app.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(t)A[t.dataset.a](t.dataset.v)});
+app.addEventListener('input',e=>{const t=e.target;if(t.dataset.team)S.teams[t.dataset.team].n=t.value;if(t.id==='own'){S.own=t.value;counts()}save()});
+setInterval(tick,250);
+// Al volver de YouTube, la cuenta atrás empieza sola
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S?.wait&&S.view==='play')A.time()});
+const start=d=>{let l=null;try{l=JSON.parse(localStorage.getItem(KEY))}catch{}
+  const s={...l,...d};
+  // Partidas guardadas de versiones anteriores: se conservan equipos, canciones propias y ya usadas
+  S=structuredClone(DEF);if(s.v===4){s.v=5;s.rounds=[...s.rounds,'cine']}
+  if(s.v===5){s.v=6;s.rounds=[...s.rounds,'antes','rayo']}
+  if(s.v===6)Object.assign(S,s);else for(const k of['rounds','per','teams','own','only','used','secs','lang'])if(s[k]!=null)S[k]=s[k];
+  render()};
+hot?.snapshot?.(()=>S);
+hot?.ready?hot.ready(start):start(hot?.data??{});
+}
+</script></body></html>
