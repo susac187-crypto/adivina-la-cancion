@@ -312,7 +312,9 @@ Wake Me Up|Avicii|2013|i
 Counting Stars|OneRepublic|2013|i
 Hello|Adele|2015|i
 Sorry|Justin Bieber|2015|i
-DtMF|Bad Bunny|2025|e`;
+DtMF|Bad Bunny|2025|e
+Estoy llorando por ti|Ku Minerva|1995|e
+Los coches chocones|Los Desgraciaus|2013|e`;
 const LIST=RAW.split('\n').map(l=>{const[t,a,y,g]=l.split('|');return{t,a,y:+y,g}});
 // Vídeos comprobados de YouTube: título | código | (cantante, si hay dos con el mismo título)
 for(const l of `La culpa fue del cha cha chá|cozRkjztWBQ
@@ -383,7 +385,9 @@ I Want It That Way|4fndeDfaWCg
 Torn|VV1XWJN3nJo
 Complicated|5NPBIwQyPWE
 Murder on the Dancefloor|hAx6mYeC6pY
-Freed from Desire|p3l7fgvrEKM`.split('\n')){const[t,v,a]=l.split('|');LIST.find(s=>s.t===t&&(!a||s.a===a)).v=v}
+Freed from Desire|p3l7fgvrEKM
+Estoy llorando por ti|_7CsRc99YIs
+Los coches chocones|hVQpuS97xvc`.split('\n')){const[t,v,a]=l.split('|');LIST.find(s=>s.t===t&&(!a||s.a===a)).v=v}
 // Versiones y karaokes: título | cantante original | año | código | quién hace la versión
 const mk=(x,k)=>x.split('\n').map(l=>{const[t,a,y,v,w]=l.split('|');return{t,a,y:+y,v,w,k}});
 const VER=mk(`La flaca|Jarabe de Palo|1996|LiSFAaOJUnw|Santana y Juanes
